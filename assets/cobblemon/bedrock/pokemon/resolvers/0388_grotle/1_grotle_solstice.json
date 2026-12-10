@@ -7,7 +7,7 @@
         "solstice"
       ],
       "poser": "cobblemon:grotle",
-      "model": "cobblemon:grotle.geo",
+      "model": "cobblemon:grotle_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice.png",
       "layers": []
     },
