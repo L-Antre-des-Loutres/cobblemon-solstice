@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "supported_formats": { "min_inclusive": 34, "max_inclusive": 48 },
+    "description": "§6Cobblemon Solstice§r — addon pour Cobblemon 1.8.3 (MC 1.21.1)"
+  }
+}

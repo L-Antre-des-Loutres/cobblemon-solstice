@@ -1,0 +1,75 @@
+{
+  "target": "cobblemon:turtwig",
+  "forms": [
+    {
+      "name": "Solstice",
+      "aspects": [
+        "solstice"
+      ],
+      "labels": [
+        "gen4",
+        "solstice_form"
+      ],
+      "pokedex": [
+        "solstice.species.turtwig-solstice.desc"
+      ],
+      "primaryType": "grass",
+      "abilities": [
+        "overgrow",
+        "h:shellarmor"
+      ],
+      "baseStats": {
+        "hp": 55,
+        "attack": 68,
+        "defence": 64,
+        "special_attack": 45,
+        "special_defence": 55,
+        "speed": 31
+      },
+      "evYield": {
+        "hp": 0,
+        "attack": 1,
+        "defence": 0,
+        "special_attack": 0,
+        "special_defence": 0,
+        "speed": 0
+      },
+      "maleRatio": 0.875,
+      "height": 4,
+      "weight": 102,
+      "baseScale": 0.7,
+      "hitbox": {
+        "width": 0.75,
+        "height": 1,
+        "fixed": false
+      },
+      "evolutions": [
+        {
+          "id": "turtwig_solstice_grotle_solstice",
+          "variant": "level_up",
+          "result": "grotle solstice",
+          "consumeHeldItem": false,
+          "learnableMoves": [],
+          "requirements": [
+            {
+              "variant": "level",
+              "minLevel": 18
+            }
+          ],
+          "drops": {
+            "amount": 1,
+            "entries": [
+              {
+                "type": "evolution",
+                "item": "minecraft:turtle_scute",
+                "percentage": 100,
+                "requirements": []
+              }
+            ]
+          }
+        }
+      ],
+      "battleOnly": false
+    }
+  ]
+}

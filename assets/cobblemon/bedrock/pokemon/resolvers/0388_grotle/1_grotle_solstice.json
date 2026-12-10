@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:grotle",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:grotle",
+      "model": "cobblemon:grotle.geo",
+      "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:torterra",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:torterra",
+      "model": "cobblemon:torterra_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}
