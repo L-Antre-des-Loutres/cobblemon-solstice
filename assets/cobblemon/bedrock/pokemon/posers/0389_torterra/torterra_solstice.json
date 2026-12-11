@@ -1,0 +1,74 @@
+{
+  "rootBone": "torterra",
+  "portraitScale": 2.0,
+  "portraitTranslation": [
+    -1.5,
+    -0.92,
+    0.0
+  ],
+  "profileScale": 0.4,
+  "profileTranslation": [
+    0.0,
+    1.1,
+    0.0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('torterra_solstice', 'cry')",
+    "faint": "q.bedrock_primary('torterra', 'faint', q.curve('one'))"
+  },
+  "poses": {
+    "portrait": {
+      "poseTypes": [
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('torterra', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('torterra', 'blink')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('torterra', 'ground_idle')",
+        "q.bedrock('torterra_solstice', 'particles_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('torterra', 'blink')"
+      ]
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('torterra', 'ground_walk')",
+        "q.bedrock('torterra_solstice', 'particles_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('torterra', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('torterra', 'sleep')",
+        "q.bedrock('torterra_solstice', 'particles_idle')"
+      ]
+    }
+  }
+}

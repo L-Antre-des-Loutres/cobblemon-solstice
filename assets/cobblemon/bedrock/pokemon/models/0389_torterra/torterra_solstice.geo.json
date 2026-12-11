@@ -32,7 +32,10 @@
 						{"origin": [8, 26, -13], "size": [0, 3, 18], "inflate": 0.001, "pivot": [8, 26, -4], "rotation": [0, 0, 12.5], "uv": [0, 0]},
 						{"origin": [10, 22, 5], "size": [5, 6, 0], "inflate": 0.001, "uv": [25, 24]},
 						{"origin": [0, 26, 6], "size": [6, 2, 0], "inflate": 0.001, "pivot": [5.5, 25, 6], "rotation": [0, 42.5, 0], "uv": [10, 34]}
-					]
+					],
+					"locators": {
+						"snow": [11, 34, 5]
+					}
 				},
 				{
 					"name": "locator_seat_3",

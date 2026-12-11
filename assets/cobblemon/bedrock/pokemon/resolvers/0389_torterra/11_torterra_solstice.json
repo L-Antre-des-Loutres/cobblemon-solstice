@@ -6,7 +6,7 @@
       "aspects": [
         "solstice"
       ],
-      "poser": "cobblemon:torterra",
+      "poser": "cobblemon:torterra_solstice",
       "model": "cobblemon:torterra_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice.png",
       "layers": []
