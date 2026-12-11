@@ -46,7 +46,27 @@
       },
       "preEvolution": "grotle solstice",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "10-25",
+              "JUMP": "5-15",
+              "SKILL": "10-30",
+              "SPEED": "25-45",
+              "STAMINA": "60-90"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      }
     }
   ]
 }

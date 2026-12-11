@@ -7,7 +7,7 @@
         "solstice"
       ],
       "poser": "cobblemon:turtwig",
-      "model": "cobblemon:turtwig.geo",
+      "model": "cobblemon:turtwig_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice.png",
       "layers": []
     },

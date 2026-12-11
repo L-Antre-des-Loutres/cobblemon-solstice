@@ -1,5 +1,10 @@
 {
   "solstice.species.turtwig-solstice.desc": "TODO : description Pokédex de Tortipouss de Solstice.",
   "solstice.species.grotle-solstice.desc": "TODO : description Pokédex de Boskara de Solstice.",
-  "solstice.species.torterra-solstice.desc": "TODO : description Pokédex de Torterra de Solstice."
+  "solstice.species.torterra-solstice.desc": "TODO : description Pokédex de Torterra de Solstice.",
+  "cobblemon.ui.pokedex.region.solstice": "Solstice",
+  "cobblemon.ui.pokedex.info.form.solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.turtwig-solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.grotle-solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.torterra-solstice": "Forme de Solstice"
 }

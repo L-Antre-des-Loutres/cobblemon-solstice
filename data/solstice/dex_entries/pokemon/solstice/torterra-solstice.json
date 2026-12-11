@@ -1,0 +1,15 @@
+{
+  "id": "solstice:torterra-solstice",
+  "speciesId": "cobblemon:torterra",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

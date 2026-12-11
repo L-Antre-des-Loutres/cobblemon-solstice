@@ -1,0 +1,15 @@
+{
+  "id": "solstice:turtwig-solstice",
+  "speciesId": "cobblemon:turtwig",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

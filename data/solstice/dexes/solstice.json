@@ -1,0 +1,10 @@
+{
+  "id": "solstice:solstice",
+  "sortOrder": 12,
+  "type": "cobblemon:simple_pokedex_def",
+  "entries": [
+    "solstice:turtwig-solstice",
+    "solstice:grotle-solstice",
+    "solstice:torterra-solstice"
+  ]
+}

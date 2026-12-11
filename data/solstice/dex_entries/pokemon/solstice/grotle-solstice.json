@@ -1,0 +1,15 @@
+{
+  "id": "solstice:grotle-solstice",
+  "speciesId": "cobblemon:grotle",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}
