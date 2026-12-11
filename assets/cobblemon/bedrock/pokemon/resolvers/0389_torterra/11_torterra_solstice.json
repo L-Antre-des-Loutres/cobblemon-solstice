@@ -9,14 +9,27 @@
       "poser": "cobblemon:torterra_solstice",
       "model": "cobblemon:torterra_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice.png",
-      "layers": []
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [
         "solstice",
         "shiny"
       ],
-      "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_shiny.png"
+      "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0389_torterra/torterra_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [

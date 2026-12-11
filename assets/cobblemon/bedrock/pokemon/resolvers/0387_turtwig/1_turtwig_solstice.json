@@ -9,14 +9,27 @@
       "poser": "cobblemon:turtwig",
       "model": "cobblemon:turtwig_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice.png",
-      "layers": []
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [
         "solstice",
         "shiny"
       ],
-      "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice_shiny.png"
+      "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0387_turtwig/turtwig_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [

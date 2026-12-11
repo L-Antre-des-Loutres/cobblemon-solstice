@@ -9,14 +9,27 @@
       "poser": "cobblemon:grotle",
       "model": "cobblemon:grotle_solstice.geo",
       "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice.png",
-      "layers": []
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [
         "solstice",
         "shiny"
       ],
-      "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_shiny.png"
+      "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0388_grotle/grotle_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
     },
     {
       "aspects": [
