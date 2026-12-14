@@ -9,9 +9,9 @@
       "presets": ["natural"],
       "type": "pokemon",
       "spawnablePositionType": "grounded",
-      "bucket": "rare",
+      "bucket": "ultra-rare",
       "level": "32-53",
-      "weight": 3.0,
+      "weight": 2.0,
       "condition": {
         "biomes": ["#solstice:winter"],
         "minSkyLight": 8,

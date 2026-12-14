@@ -32,9 +32,14 @@ assets/
 ├─ cobblemon/textures/pokemon/<n°>_<nom>/   PNG à fournir
 └─ solstice/lang/                  fr_fr.json, en_us.json (descriptions Pokédex)
 ```
-Spawn naturel : **Torterra Solstice** dans les biomes `#solstice:winter` (bucket `rare`, N.32-53),
-voir `data/solstice/spawn_pool_world/0389_torterra_solstice.json`. Tortipouss et Boskara Solstice
-n'ont pas encore de spawn (textures manquantes).
+Spawns naturels (`data/solstice/spawn_pool_world/`), dans les biomes `#solstice:winter`, en surface,
+bucket `ultra-rare`, avec les mêmes poids que la famille normale de Cobblemon :
+
+| Pokémon | Niveaux | Poids |
+|---|---|---|
+| Tortipouss Solstice | 5-32 | 30 |
+| Boskara Solstice | 18-41 | 18 |
+| Torterra Solstice | 32-53 | 2 |
 
 ## Formes « Solstice »
 Montées selon le tutoriel *Regional Forms* du wiki : species feature → assignment →
@@ -96,7 +101,7 @@ monde pour `data/`). À relancer après la création d'un nouveau monde.
 
 **En jeu** : `/function solstice:test/menu` (aussi cliquable au chargement) : faire apparaître
 Torterra Solstice normal/shiny/alpha, se le donner, tester l'évolution, `/locate` un biome enneigé,
-`/checkspawn rare`, nettoyer.
+`/checkspawn ultra-rare`, nettoyer.
 
 ## Rappels de format
 - Spawns (`spawn_pool_world/`) : depuis Cobblemon 1.7 la clé est **`spawnablePositionType`**
