@@ -14,7 +14,8 @@
   ],
   "animations": {
     "cry": "q.bedrock_stateful('torterra_solstice', 'cry')",
-    "faint": "q.bedrock_primary('torterra', 'faint', q.curve('one'))"
+    "faint": "q.bedrock_primary('torterra_solstice', 'faint', q.curve('one'))",
+    "physical": "q.bedrock_primary('torterra_solstice', 'physical', q.curve('symmetrical_wide'))"
   },
   "poses": {
     "portrait": {
@@ -25,10 +26,26 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('torterra', 'ground_idle')"
+        "q.bedrock('torterra_solstice', 'ground_idle')"
       ],
       "quirks": [
-        "q.bedrock_quirk('torterra', 'blink')"
+        "q.bedrock_quirk('torterra_solstice', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('torterra_solstice', 'battle_idle')",
+        "q.bedrock('torterra_solstice', 'particles_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('torterra_solstice', 'blink')"
       ]
     },
     "standing": {
@@ -37,13 +54,14 @@
         "FLOAT",
         "HOVER"
       ],
+      "isBattle": false,
       "animations": [
         "q.look('head')",
-        "q.bedrock('torterra', 'ground_idle')",
+        "q.bedrock('torterra_solstice', 'ground_idle')",
         "q.bedrock('torterra_solstice', 'particles_idle')"
       ],
       "quirks": [
-        "q.bedrock_quirk('torterra', 'blink')"
+        "q.bedrock_quirk('torterra_solstice', 'blink')"
       ]
     },
     "walking": {
@@ -54,11 +72,11 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('torterra', 'ground_walk')",
+        "q.bedrock('torterra_solstice', 'ground_walk')",
         "q.bedrock('torterra_solstice', 'particles_walk')"
       ],
       "quirks": [
-        "q.bedrock_quirk('torterra', 'blink')"
+        "q.bedrock_quirk('torterra_solstice', 'blink')"
       ]
     },
     "sleep": {
@@ -66,7 +84,7 @@
         "SLEEP"
       ],
       "animations": [
-        "q.bedrock('torterra', 'sleep')",
+        "q.bedrock('torterra_solstice', 'sleep')",
         "q.bedrock('torterra_solstice', 'particles_idle')"
       ]
     }

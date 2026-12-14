@@ -1,0 +1,21 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["frozenleaf", "razorleaf", "grass", "physical"], "delay": 0.375 },
+    { "type": "entity_particles", "effect": "cobblemon:razorleaf_actor", "locators": ["root"], "targetLocators": ["middle"] },
+    { "type": "entity_particles", "effect": "cobblemon:razorleaf_actorexcess", "locators": ["middle"] },
+    { "type": "pause", "pause": 0.05 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.razorleaf.actor_1');"] },
+    { "type": "pause", "pause": 0.67 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.razorleaf.actor_2');"] },
+    { "type": "pause", "pause": 0.4 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.razorleaf.target');"] },
+    { "type": "entity_particles", "effect": "cobblemon:razorleaf_target", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetburst", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 0.25 },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetfrost", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.icebeam.target_2');"] },
+    { "type": "pause", "pause": 1.85 }
+  ]
+}

@@ -17,6 +17,8 @@ pack.mcmeta
 data/
 ├─ minecraft/tags/function/        load.json, tick.json
 └─ solstice/
+   ├─ abilities/                   polarnight.js (talent « Nuit Polaire »)
+   ├─ moves/                       frozenleaf.js (attaque « Feuille Glacée »)
    ├─ function/                    load, tick, starter_kit
    ├─ recipe/                      snow_poke_ball.json
    ├─ tags/worldgen/biome/         winter.json, summer.json (prêts pour de futurs spawns)
@@ -30,9 +32,14 @@ assets/
 ├─ cobblemon/textures/pokemon/<n°>_<nom>/   PNG à fournir
 └─ solstice/lang/                  fr_fr.json, en_us.json (descriptions Pokédex)
 ```
-Spawn naturel : **Torterra Solstice** dans les biomes `#solstice:winter` (bucket `rare`, N.32-53),
-voir `data/solstice/spawn_pool_world/0389_torterra_solstice.json`. Tortipouss et Boskara Solstice
-n'ont pas encore de spawn (textures manquantes).
+Spawns naturels (`data/solstice/spawn_pool_world/`), dans les biomes `#solstice:winter`, en surface,
+bucket `ultra-rare`, avec les mêmes poids que la famille normale de Cobblemon :
+
+| Pokémon | Niveaux | Poids |
+|---|---|---|
+| Tortipouss Solstice | 5-32 | 30 |
+| Boskara Solstice | 18-41 | 18 |
+| Torterra Solstice | 32-53 | 2 |
 
 ## Formes « Solstice »
 Montées selon le tutoriel *Regional Forms* du wiki : species feature → assignment →
@@ -40,11 +47,29 @@ forme dans `species_additions` (les `forms`/`evolutions` s'**ajoutent** à l'esp
 
 | Famille | Chaîne | Types actuels | Resolvers |
 |---|---|---|---|
-| Tortipouss | `turtwig solstice` →N.18→ `grotle solstice` →N.32→ `torterra solstice` | Plante (Torterra Plante/Sol) — identiques à l'original | order 1, **11 pour Torterra** |
+| Tortipouss | `turtwig solstice` →N.18→ `grotle solstice` →N.32→ `torterra solstice` | Plante (Torterra **Plante/Glace**) | order 1, **11 pour Torterra** |
 
-Valeurs de départ = copies des formes normales (stats, talents, taille, hitbox), à adapter.
-- Pas de `moves` : la forme hérite du moveset de l'espèce. Pour un moveset propre, mettre
-  un `"moves": [...]` **complet** dans la forme (`"1:tackle"`, `"egg:…"`, `"tm:…"`, `"tutor:…"`).
+La taille et la hitbox sont celles des formes normales.
+- **Talent Nuit Polaire** (`polarnight`, sur Torterra uniquement, à la place d'Engrais) : neige permanente tant que le Pokémon
+  est au combat, et capacités Feu à 50 % pour tous. Détails dans
+  [docs/talents.md](docs/talents.md).
+- **Feuille Glacée** (`frozenleaf`, évolution ou N.32) : attaque signature de Torterra, Plante, peut geler. Détails
+  dans [docs/attaques.md](docs/attaques.md).
+- **Stats** : même total que les formes normales, mais plus de PV, d'Attaque et de Défenses, et moins
+  d'Attaque Spéciale et de Vitesse.
+- **Movesets** : ceux d'origine de Cobblemon 1.8.4, recopiés dans chaque forme, avec en plus :
+
+  | Attaque | Tortipouss | Boskara | Torterra |
+  |---|---|---|---|
+  | Éclats Glace | N.15 | N.15 | N.1 |
+  | Feuille Glacée | — | — | évolution ou N.32 |
+  | Avalanche | N.31 | N.35 | N.36 |
+  | Cryo-Pirouette | N.35 | N.40 | N.42 |
+  | Chute Glace | N.43 | N.50 | N.54 |
+  | Voile Aurore | — | — | N.60 |
+
+  Le champ `moves` d'une forme doit toujours contenir le moveset **complet** (`"1:tackle"`, `"egg:…"`,
+  `"tm:…"`, `"tutor:…"`).
 - **Torterra** : l'original a 10 variantes d'arbre (aspects `tree=oak`… via objet tenu, resolvers
   order 1 à 10). Boskara Solstice n'évolue que vers `torterra solstice` (sans arbre), et le
   resolver Solstice est en order 11 pour passer après ceux des arbres.
@@ -76,7 +101,7 @@ monde pour `data/`). À relancer après la création d'un nouveau monde.
 
 **En jeu** : `/function solstice:test/menu` (aussi cliquable au chargement) : faire apparaître
 Torterra Solstice normal/shiny/alpha, se le donner, tester l'évolution, `/locate` un biome enneigé,
-`/checkspawn rare`, nettoyer.
+`/checkspawn ultra-rare`, nettoyer.
 
 ## Rappels de format
 - Spawns (`spawn_pool_world/`) : depuis Cobblemon 1.7 la clé est **`spawnablePositionType`**
