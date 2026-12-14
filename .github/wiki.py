@@ -17,6 +17,8 @@ TEXTES_COBBLEMON = (
     f"https://gitlab.com/cable-mc/cobblemon/-/raw/{VERSION_COBBLEMON}"
     "/common/src/main/resources/assets/cobblemon/lang/fr_fr.json"
 )
+# Adresse complète : sur la page d'accueil, un chemin relatif ne mène pas au dossier du wiki.
+ADRESSE = "https://github.com/matheo-1712/cobblemon-solstice/wiki"
 MARQUE = "<!-- Page générée automatiquement : les modifications faites ici seront perdues. -->\n\n"
 PAGE_PAR_DEFAUT = "Welcome to the "
 
@@ -107,6 +109,10 @@ def attaque(identifiant, txt):
     return nom
 
 
+def balise(p, fichier, largeur):
+    return f'<img src="{ADRESSE}/images/{fichier}" alt="{p.nom}" width="{largeur}">'
+
+
 def images(p):
     """<espèce>.png en premier, puis <espèce>_<variante>.png (shiny, alpha...)."""
     trouvees = [f for f in IMAGES.glob("*.png") if f.stem == p.espece or f.stem.startswith(p.espece + "_")]
@@ -114,12 +120,12 @@ def images(p):
     if not trouvees:
         return ""
     titres = [f.stem[len(p.espece) + 1:].replace("_", " ").capitalize() or "Normal" for f in trouvees]
-    balises = [f'<img src="images/{f.name}" alt="{p.nom}" width="300">' for f in trouvees]
+    balises = [balise(p, f.name, 300) for f in trouvees]
     return tableau(titres, [balises]) if len(balises) > 1 else balises[0] + "\n"
 
 
-def tableau(entetes, lignes):
-    rangees = [entetes, ["---"] * len(entetes), *lignes]
+def tableau(entetes, lignes, centre=False):
+    rangees = [entetes, [":---:" if centre else "---"] * len(entetes), *lignes]
     return "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rangees) + "\n"
 
 
@@ -231,6 +237,13 @@ def familles(tous):
     return groupes
 
 
+def vignette(p):
+    """Le modèle du Pokémon, cliquable vers sa page."""
+    if not (IMAGES / f"{p.espece}.png").exists():
+        return ""
+    return f'<a href="{ADRESSE}/{p.nom.replace(" ", "-")}">{balise(p, f"{p.espece}.png", 200)}</a>'
+
+
 def page_docs(nom):
     """Reprend docs/<nom>.md, sans son titre (le wiki l'affiche déjà) et avec des liens de wiki."""
     texte = (RACINE / f"docs/{nom}.md").read_text(encoding="utf-8")
@@ -250,7 +263,9 @@ def main(wiki):
     accueil = "Cobblemon Solstice ajoute à Cobblemon des formes régionales inspirées des solstices.\n"
     menu = "[[Accueil|Home]]\n"
     for nom, membres in groupes.items():
-        accueil += f"\n## Famille {nom}\n\n" + tableau(["Pokémon", "Type"], [[p.lien, types(p, txt)] for p in membres])
+        accueil += f"\n## Famille {nom}\n\n" + tableau(
+            [p.lien for p in membres], [[vignette(p) for p in membres], [types(p, txt) for p in membres]], centre=True
+        )
         menu += f"\n**Famille {nom}**\n\n" + "".join(f"- {p.lien}\n" for p in membres)
     accueil += "\n## Nouveautés de combat\n\n- [[Talents]]\n- [[Attaques]]\n"
     menu += "\n**Combat**\n\n- [[Talents]]\n- [[Attaques]]\n"
