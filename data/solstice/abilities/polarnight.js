@@ -1,10 +1,8 @@
 /*
  * Nuit Polaire (Polar Night) : talent signature de Torterra Solstice.
  * Fiche : docs/talents.md
- * Attention : pas de commentaire sur une ligne avec deux barres obliques, Cobblemon
- * met le script sur une seule ligne et tout ce qui suit serait ignoré.
  */
-{
+({
   name: "Polar Night",
   rating: 4.5,
   flags: {},
@@ -24,7 +22,7 @@
     if (!["snow", "desolateland", "primordialsea", "deltastream"].includes(weather.id)) return false;
   },
 
-  /* À la sortie, la neige s'arrête ou passe à un autre Nuit Polaire (comme Terre Finale). */
+  /* À la sortie, la neige s'arrête. */
   onEnd(pokemon) {
     if (this.field.weather !== "snow" || this.field.weatherState.source !== pokemon) return;
     for (const other of this.getAllActive()) {
@@ -42,15 +40,5 @@
     if (move.type !== "Fire" || move.category === "Status") return;
     if (!move.polarNightHolder) move.polarNightHolder = this.effectState.target;
     if (move.polarNightHolder === this.effectState.target) return this.chainModify(0.5);
-  },
-
-  /* Sous la neige, les capacités prioritaires qui visent un adversaire échouent. */
-  onAnyTryMove(user, target, move) {
-    if (!this.field.isWeather("snow") || move.priority <= 0.1) return;
-    if (move.target === "foeSide" || move.target === "all") return;
-    if (!target || target.isAlly(user)) return;
-    this.attrLastMove("[still]");
-    this.add("cant", user, "ability: Polar Night", move);
-    return false;
   }
-}
+})

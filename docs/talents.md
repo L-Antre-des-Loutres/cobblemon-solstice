@@ -6,8 +6,7 @@
 
 ## Nuit Polaire
 
-> Fait tomber une neige qui dure tant que le Pokémon est au combat. Affaiblit les capacités Feu et
-> fait échouer les capacités prioritaires.
+> Fait tomber une neige qui dure tant que le Pokémon est au combat. Affaiblit les capacités Feu.
 
 Talent signature de **Torterra Solstice** (Plante/Glace), à la place d'Engrais. Tortipouss et Boskara
 Solstice gardent Engrais, qui devient Nuit Polaire à l'évolution en Torterra. Le talent caché reste
@@ -20,18 +19,16 @@ Coque Armure.
 | À l'entrée au combat | La neige tombe et remplace le soleil, la pluie ou la tempête de sable. |
 | Tant qu'il est sur le terrain | La neige ne s'arrête pas et aucune météo ordinaire ne peut la remplacer. |
 | Tant qu'il est sur le terrain | Les capacités Feu de **tous** les Pokémon perdent 50 % de puissance. |
-| Tant qu'il est sur le terrain et qu'il neige | Les capacités prioritaires qui visent un adversaire échouent, dans **les deux camps**. |
 | Quand il sort ou tombe K.O. | Tout s'arrête, y compris la neige. |
 
 La neige donne aussi son bonus habituel : +50 % en Défense aux types Glace, donc à Torterra.
 
 ### Cas particuliers
 
-- **Météos extrêmes** (Terre Finale, Mer Primaire, Souffle Delta) : elles remplacent la neige. Les
-  priorités refonctionnent, mais le Feu reste affaibli. La neige ne revient qu'à la prochaine entrée
-  d'un Pokémon avec Nuit Polaire.
-- **Ciel Gris et Air Lock** : ils annulent les effets de la neige, donc les priorités refonctionnent.
-- **Abri** et les autres capacités utilisées sur soi-même ne sont pas bloqués.
+- **Météos extrêmes** (Terre Finale, Mer Primaire, Souffle Delta) : elles remplacent la neige,
+  mais le Feu reste affaibli. La neige ne revient qu'à la prochaine entrée d'un Pokémon avec Nuit
+  Polaire.
+- **Ciel Gris et Air Lock** : ils annulent le bonus de Défense de la neige, mais le Feu reste affaibli.
 - **Deux Nuit Polaire en jeu** : le Feu reste à 50 %, et la neige continue si un seul des deux sort.
 - **Brise Moule** n'ignore pas Nuit Polaire.
 - **Roche Glace** ne sert à rien avec ce talent, puisque la neige est déjà permanente.
@@ -39,7 +36,6 @@ La neige donne aussi son bonus habituel : +50 % en Défense aux types Glace, don
 ### Messages en combat
 
 - À l'entrée : « La nuit polaire tombe sur le combat ! »
-- Priorité bloquée : « La nuit polaire empêche X d'utiliser Y ! »
 
 ## Ajouter un talent
 

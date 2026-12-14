@@ -18,6 +18,7 @@ data/
 ├─ minecraft/tags/function/        load.json, tick.json
 └─ solstice/
    ├─ abilities/                   polarnight.js (talent « Nuit Polaire »)
+   ├─ moves/                       frozenleaf.js (attaque « Feuille Glacée »)
    ├─ function/                    load, tick, starter_kit
    ├─ recipe/                      snow_poke_ball.json
    ├─ tags/worldgen/biome/         winter.json, summer.json (prêts pour de futurs spawns)
@@ -43,12 +44,27 @@ forme dans `species_additions` (les `forms`/`evolutions` s'**ajoutent** à l'esp
 |---|---|---|---|
 | Tortipouss | `turtwig solstice` →N.18→ `grotle solstice` →N.32→ `torterra solstice` | Plante (Torterra **Plante/Glace**) | order 1, **11 pour Torterra** |
 
-Valeurs de départ = copies des formes normales (stats, taille, hitbox), à adapter.
+La taille et la hitbox sont celles des formes normales.
 - **Talent Nuit Polaire** (`polarnight`, sur Torterra uniquement, à la place d'Engrais) : neige permanente tant que le Pokémon
-  est au combat, capacités Feu à 50 % et capacités prioritaires bloquées pour tous. Détails dans
+  est au combat, et capacités Feu à 50 % pour tous. Détails dans
   [docs/talents.md](docs/talents.md).
-- Pas de `moves` : la forme hérite du moveset de l'espèce. Pour un moveset propre, mettre
-  un `"moves": [...]` **complet** dans la forme (`"1:tackle"`, `"egg:…"`, `"tm:…"`, `"tutor:…"`).
+- **Feuille Glacée** (`frozenleaf`, évolution ou N.32) : attaque signature de Torterra, Plante, peut geler. Détails
+  dans [docs/attaques.md](docs/attaques.md).
+- **Stats** : même total que les formes normales, mais plus de PV, d'Attaque et de Défenses, et moins
+  d'Attaque Spéciale et de Vitesse.
+- **Movesets** : ceux d'origine de Cobblemon 1.8.4, recopiés dans chaque forme, avec en plus :
+
+  | Attaque | Tortipouss | Boskara | Torterra |
+  |---|---|---|---|
+  | Éclats Glace | N.15 | N.15 | N.1 |
+  | Feuille Glacée | — | — | évolution ou N.32 |
+  | Avalanche | N.31 | N.35 | N.36 |
+  | Cryo-Pirouette | N.35 | N.40 | N.42 |
+  | Chute Glace | N.43 | N.50 | N.54 |
+  | Voile Aurore | — | — | N.60 |
+
+  Le champ `moves` d'une forme doit toujours contenir le moveset **complet** (`"1:tackle"`, `"egg:…"`,
+  `"tm:…"`, `"tutor:…"`).
 - **Torterra** : l'original a 10 variantes d'arbre (aspects `tree=oak`… via objet tenu, resolvers
   order 1 à 10). Boskara Solstice n'évolue que vers `torterra solstice` (sans arbre), et le
   resolver Solstice est en order 11 pour passer après ceux des arbres.
