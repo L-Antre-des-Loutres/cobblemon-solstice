@@ -12,7 +12,7 @@
 |---|---|
 | Type | Plante |
 | Catégorie | Physique, sans contact |
-| Puissance / Précision / PP | 80 / 100 % / 10 |
+| Puissance / Précision / PP | 90 / 100 % / 10 |
 | Effet | 20 % de chances de geler la cible |
 
 Elle touche uniquement comme une attaque Plante : les attaques Glace de Torterra gardent leur rôle.
