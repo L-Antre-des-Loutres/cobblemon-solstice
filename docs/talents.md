@@ -2,14 +2,14 @@
 
 | Talent | Nom anglais | Identifiant | Pokémon |
 |---|---|---|---|
-| [Nuit Polaire](#nuit-polaire) | Polar Night | `polarnight` | Torterra Solstice |
+| [Nuit Polaire](#nuit-polaire) | Polar Night | `polarnight` | Torterra |
 
 ## Nuit Polaire
 
 > Fait tomber une neige qui dure tant que le Pokémon est au combat. Affaiblit les capacités Feu.
 
-Talent signature de **Torterra Solstice** (Plante/Glace), à la place d'Engrais. Tortipouss et Boskara
-Solstice gardent Engrais, qui devient Nuit Polaire à l'évolution en Torterra. Le talent caché reste
+Talent signature de **Torterra** (Plante/Glace), à la place d'Engrais. Tortipouss et Boskara
+gardent Engrais, qui devient Nuit Polaire à l'évolution en Torterra. Le talent caché reste
 Coque Armure.
 
 ### Effets

@@ -2,7 +2,7 @@
 
 | Attaque | Nom anglais | Identifiant | Pokémon |
 |---|---|---|---|
-| [Feuille Glacée](#feuille-glacée) | Frozen Leaf | `frozenleaf` | Torterra Solstice (évolution ou N.32) |
+| [Feuille Glacée](#feuille-glacée) | Frozen Leaf | `frozenleaf` | Torterra (évolution ou N.32) |
 
 ## Feuille Glacée
 

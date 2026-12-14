@@ -72,8 +72,7 @@ def nombre(valeur):
 class Pokemon:
     def __init__(self, espece, forme, txt):
         self.espece, self.forme = espece, forme
-        self.court = txt.get(f"cobblemon.species.{espece}.name", espece.capitalize())
-        self.nom = f"{self.court} de Solstice"
+        self.nom = txt.get(f"cobblemon.species.{espece}.name", espece.capitalize())
         self.lien = f"[[{self.nom}]]"
         self.avant = forme.get("preEvolution", "").split(" ")[0] or None
 
@@ -233,7 +232,7 @@ def familles(tous):
         premier = p
         while premier.avant in tous:
             premier = tous[premier.avant]
-        groupes.setdefault(premier.court, []).append(p)
+        groupes.setdefault(premier.nom, []).append(p)
     return groupes
 
 
