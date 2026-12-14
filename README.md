@@ -17,6 +17,7 @@ pack.mcmeta
 data/
 ├─ minecraft/tags/function/        load.json, tick.json
 └─ solstice/
+   ├─ abilities/                   polarnight.js (talent « Nuit Polaire »)
    ├─ function/                    load, tick, starter_kit
    ├─ recipe/                      snow_poke_ball.json
    ├─ tags/worldgen/biome/         winter.json, summer.json (prêts pour de futurs spawns)
@@ -40,9 +41,12 @@ forme dans `species_additions` (les `forms`/`evolutions` s'**ajoutent** à l'esp
 
 | Famille | Chaîne | Types actuels | Resolvers |
 |---|---|---|---|
-| Tortipouss | `turtwig solstice` →N.18→ `grotle solstice` →N.32→ `torterra solstice` | Plante (Torterra Plante/Sol) — identiques à l'original | order 1, **11 pour Torterra** |
+| Tortipouss | `turtwig solstice` →N.18→ `grotle solstice` →N.32→ `torterra solstice` | Plante (Torterra **Plante/Glace**) | order 1, **11 pour Torterra** |
 
-Valeurs de départ = copies des formes normales (stats, talents, taille, hitbox), à adapter.
+Valeurs de départ = copies des formes normales (stats, taille, hitbox), à adapter.
+- **Talent Nuit Polaire** (`polarnight`, sur Torterra uniquement, à la place d'Engrais) : neige permanente tant que le Pokémon
+  est au combat, capacités Feu à 50 % et capacités prioritaires bloquées pour tous. Détails dans
+  [docs/talents.md](docs/talents.md).
 - Pas de `moves` : la forme hérite du moveset de l'espèce. Pour un moveset propre, mettre
   un `"moves": [...]` **complet** dans la forme (`"1:tackle"`, `"egg:…"`, `"tm:…"`, `"tutor:…"`).
 - **Torterra** : l'original a 10 variantes d'arbre (aspects `tree=oak`… via objet tenu, resolvers

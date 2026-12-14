@@ -14,9 +14,9 @@
         "solstice.species.torterra-solstice.desc"
       ],
       "primaryType": "grass",
-      "secondaryType": "ground",
+      "secondaryType": "ice",
       "abilities": [
-        "overgrow",
+        "polarnight",
         "h:shellarmor"
       ],
       "baseStats": {
