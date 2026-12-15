@@ -15,6 +15,7 @@
       ],
       "primaryType": "water",
       "secondaryType": "rock",
+      "preEvolution": "brionne solstice",
       "abilities": [
         "summersun",
         "h:solidrock"
