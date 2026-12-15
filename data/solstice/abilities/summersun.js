@@ -50,10 +50,11 @@
     if (effect.id === "sunnyday" || effect.id === "desolateland") this.heal(target.baseMaxhp / 16);
   },
 
-  /* Plante à 50 % pour tous. Un seul porteur agit par capacité : l'effet ne se cumule pas. */
+  /* Plante à 50 % pour tous, tant que le soleil brille. Un seul porteur agit par capacité : l'effet ne se cumule pas. */
   onAnyBasePowerPriority: 20,
   onAnyBasePower(basePower, source, target, move) {
     if (move.type !== "Grass" || move.category === "Status") return;
+    if (this.field.weather !== "sunnyday" && this.field.weather !== "desolateland") return;
     if (!move.summerSunHolder) move.summerSunHolder = this.effectState.target;
     if (move.summerSunHolder === this.effectState.target) return this.chainModify(0.5);
   }

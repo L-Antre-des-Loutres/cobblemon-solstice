@@ -37,10 +37,11 @@
     this.field.clearWeather();
   },
 
-  /* Feu à 50 % pour tous. Un seul porteur agit par capacité : l'effet ne se cumule pas. */
+  /* Feu à 50 % pour tous, tant que la neige tombe. Un seul porteur agit par capacité : l'effet ne se cumule pas. */
   onAnyBasePowerPriority: 20,
   onAnyBasePower(basePower, source, target, move) {
     if (move.type !== "Fire" || move.category === "Status") return;
+    if (this.field.weather !== "snow") return;
     if (!move.polarNightHolder) move.polarNightHolder = this.effectState.target;
     if (move.polarNightHolder === this.effectState.target) return this.chainModify(0.5);
   }

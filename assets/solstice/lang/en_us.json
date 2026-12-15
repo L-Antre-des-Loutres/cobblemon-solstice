@@ -2,6 +2,8 @@
   "solstice.species.turtwig-solstice.desc": "TODO: Solstice Turtwig Pokédex entry.",
   "solstice.species.grotle-solstice.desc": "TODO: Solstice Grotle Pokédex entry.",
   "solstice.species.torterra-solstice.desc": "TODO: Solstice Torterra Pokédex entry.",
+  "solstice.species.popplio-solstice.desc": "It sleeps on reefs warmed by the sun. Its bubbles harden in the air and fall back down as little pebbles.",
+  "solstice.species.brionne-solstice.desc": "It dances in the lagoons at dawn on the solstice. Corals grow on its stone fins.",
   "solstice.species.primarina-solstice.desc": "At the summer solstice, its song keeps the sun shining deep into the night. Whole reefs grow on its stone tail.",
   "cobblemon.ability.polarnight": "Polar Night",
   "cobblemon.ability.polarnight.desc": "Brings snow that lasts as long as the Pokémon is in battle. Weakens Fire-type moves.",
@@ -16,5 +18,7 @@
   "cobblemon.ui.pokedex.info.form.turtwig-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.grotle-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.torterra-solstice": "Solstice Form",
+  "cobblemon.ui.pokedex.info.form.popplio-solstice": "Solstice Form",
+  "cobblemon.ui.pokedex.info.form.brionne-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.primarina-solstice": "Solstice Form"
 }

@@ -1,0 +1,86 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('brionne_solstice', 'cry')",
+    "faint": "q.bedrock_primary('brionne_solstice', 'faint', q.curve('one'))"
+  },
+  "portraitScale": 1.94,
+  "portraitTranslation": [
+    -0.45,
+    -0.15,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('brionne_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('brionne_solstice', 'blink')"
+      ]
+    },
+    "float": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('brionne_solstice', 'water_idle')"
+      ],
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('brionne_solstice', 'blink')"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('brionne_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('brionne_solstice', 'blink')"
+      ]
+    },
+    "swim": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('brionne_solstice', 'water_swim')"
+      ],
+      "poseTypes": [
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('brionne_solstice', 'blink')"
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('brionne_solstice', 'ground_walk')"
+      ],
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('brionne_solstice', 'blink')"
+      ]
+    }
+  },
+  "profileScale": 0.75,
+  "profileTranslation": [
+    -0.09,
+    0.64,
+    0
+  ],
+  "rootBone": "brionne"
+}

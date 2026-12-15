@@ -1,0 +1,15 @@
+{
+  "id": "solstice:brionne-solstice",
+  "speciesId": "cobblemon:brionne",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

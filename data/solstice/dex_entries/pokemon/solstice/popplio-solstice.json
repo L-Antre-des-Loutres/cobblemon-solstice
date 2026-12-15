@@ -1,0 +1,15 @@
+{
+  "id": "solstice:popplio-solstice",
+  "speciesId": "cobblemon:popplio",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}
