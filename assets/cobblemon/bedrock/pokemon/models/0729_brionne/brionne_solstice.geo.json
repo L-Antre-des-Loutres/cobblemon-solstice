@@ -524,16 +524,6 @@
 					]
 				},
 				{
-					"name": "coral_head",
-					"parent": "head_angle",
-					"pivot": [2.75, 26.5, 1],
-					"rotation": [-20, 0, 38],
-					"cubes": [
-						{"origin": [0.25, 26.5, 1], "size": [5, 5, 0], "pivot": [2.75, 26.5, 1], "rotation": [0, 45, 0], "uv": [64, 0]},
-						{"origin": [0.25, 26.5, 1], "size": [5, 5, 0], "pivot": [2.75, 26.5, 1], "rotation": [0, -45, 0], "uv": [75, 0]}
-					]
-				},
-				{
 					"name": "ruff",
 					"parent": "torso",
 					"pivot": [0, 16, 0.5]

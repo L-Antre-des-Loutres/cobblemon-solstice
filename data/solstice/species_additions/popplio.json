@@ -14,6 +14,7 @@
         "solstice.species.popplio-solstice.desc"
       ],
       "primaryType": "water",
+      "secondaryType": "rock",
       "abilities": [
         "torrent",
         "h:solidrock"
