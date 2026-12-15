@@ -1,0 +1,141 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('popplio_solstice', 'cry')",
+    "faint": "q.bedrock_primary('popplio_solstice', 'faint', q.curve('one'))"
+  },
+  "portraitScale": 2.5,
+  "portraitTranslation": [
+    -0.44,
+    -1.49,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ]
+    },
+    "float": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'water_idle')"
+      ],
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ]
+    },
+    "shoulder_left": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'ground_idle')"
+      ],
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            3,
+            -0.65,
+            0
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'ground_idle')"
+      ],
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            -3,
+            -0.65,
+            0
+          ]
+        }
+      ]
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('popplio_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ]
+    },
+    "swim": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'water_swim')"
+      ],
+      "poseTypes": [
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('popplio_solstice', 'ground_walk')"
+      ],
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('popplio_solstice', 'blink')"
+      ]
+    }
+  },
+  "profileScale": 0.96,
+  "profileTranslation": [
+    -0.04,
+    0.25,
+    0
+  ],
+  "rootBone": "popplio"
+}

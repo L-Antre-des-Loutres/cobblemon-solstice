@@ -1,0 +1,48 @@
+{
+  "species": "cobblemon:popplio",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:popplio_solstice",
+      "model": "cobblemon:popplio_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0728_popplio/popplio_solstice.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0728_popplio/popplio_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0728_popplio/popplio_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0728_popplio/popplio_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0728_popplio/popplio_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

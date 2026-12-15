@@ -3,6 +3,7 @@
 | Talent | Nom anglais | Identifiant | Pokémon |
 |---|---|---|---|
 | [Nuit Polaire](#nuit-polaire) | Polar Night | `polarnight` | Torterra |
+| [Soleil Estival](#soleil-estival) | Summer Sun | `summersun` | Oratoria Solstice |
 
 ## Nuit Polaire
 
@@ -18,24 +19,71 @@ Coque Armure.
 |---|---|
 | À l'entrée au combat | La neige tombe et remplace le soleil, la pluie ou la tempête de sable. |
 | Tant qu'il est sur le terrain | La neige ne s'arrête pas et aucune météo ordinaire ne peut la remplacer. |
-| Tant qu'il est sur le terrain | Les capacités Feu de **tous** les Pokémon perdent 50 % de puissance. |
+| Tant qu'il neige | Les capacités Feu de **tous** les Pokémon perdent 50 % de puissance. Sans neige, le Feu retrouve sa puissance normale. |
 | Quand il sort ou tombe K.O. | Tout s'arrête, y compris la neige. |
 
 La neige donne aussi son bonus habituel : +50 % en Défense aux types Glace, donc à Torterra.
 
 ### Cas particuliers
 
-- **Météos extrêmes** (Terre Finale, Mer Primaire, Souffle Delta) : elles remplacent la neige,
-  mais le Feu reste affaibli. La neige ne revient qu'à la prochaine entrée d'un Pokémon avec Nuit
-  Polaire.
+- **Météos extrêmes** (Terre Finale, Mer Primaire, Souffle Delta) : elles remplacent la neige, et le
+  Feu n'est plus affaibli. Quand elles s'arrêtent, le ciel reste dégagé : la neige, et l'affaiblissement
+  du Feu, ne reviennent qu'à la prochaine entrée d'un Pokémon avec Nuit Polaire.
 - **Ciel Gris et Air Lock** : ils annulent le bonus de Défense de la neige, mais le Feu reste affaibli.
 - **Deux Nuit Polaire en jeu** : le Feu reste à 50 %, et la neige continue si un seul des deux sort.
 - **Brise Moule** n'ignore pas Nuit Polaire.
+- **Face à [Soleil Estival](#soleil-estival)** : le dernier talent à s'activer impose sa météo. Si les deux
+  Pokémon arrivent ensemble, c'est donc celui du plus lent. Quand le soleil remplace la neige, le Feu
+  n'est plus affaibli par Nuit Polaire.
 - **Roche Glace** ne sert à rien avec ce talent, puisque la neige est déjà permanente.
 
 ### Messages en combat
 
 - À l'entrée : « La nuit polaire tombe sur le combat ! »
+
+## Soleil Estival
+
+> Fait briller un soleil qui dure tant que le Pokémon est au combat. Le soleil le soigne peu à peu et n'affaiblit
+> pas ses capacités Eau. Affaiblit les capacités Plante.
+
+Talent signature d'**Oratoria Solstice** (Eau/Roche), à la place de Torrent. C'est le pendant d'été de
+Nuit Polaire, et il couvre la double faiblesse d'Oratoria Solstice à la Plante. Otaquin et Otarlette
+Solstice gardent Torrent, qui devient Soleil Estival à l'évolution en Oratoria. Le talent caché est Solide Roc
+pour toute la famille.
+
+### Effets
+
+| Quand | Effet |
+|---|---|
+| À l'entrée au combat | Le soleil brille et remplace la pluie, la neige ou la tempête de sable. |
+| Tant qu'il est sur le terrain | Le soleil ne s'arrête pas et aucune météo ordinaire ne peut le remplacer. |
+| Tant que le soleil brille | Les capacités Plante de **tous** les Pokémon perdent 50 % de puissance. Sans soleil, la Plante retrouve sa puissance normale. |
+| Tant que le soleil brille | Les capacités Eau du **porteur** gardent leur puissance normale au lieu de perdre 50 %. |
+| À chaque fin de tour au soleil | Le **porteur** récupère 1/16 de ses PV max, comme Cuvette sous la pluie. Ses coraux vivent de la lumière. |
+| Quand il sort ou tombe K.O. | Tout s'arrête, y compris le soleil. |
+
+Le soleil garde ses effets habituels pour tout le monde : +50 % aux capacités Feu, pas de gel, Lance-Soleil
+sans attente. Lance-Soleil reste donc rapide, mais il perd lui aussi 50 %.
+
+### Cas particuliers
+
+- **Face à [Nuit Polaire](#nuit-polaire)** : le dernier talent à s'activer impose sa météo. Si les deux
+  Pokémon arrivent ensemble, c'est donc celui du plus lent. Quand son porteur sort, la météo de l'autre ne
+  revient pas. Sous la neige, la Plante n'est plus affaiblie par Soleil Estival.
+- **Météos extrêmes** : elles remplacent le soleil, qui ne revient qu'à la prochaine entrée. Terre Finale est
+  aussi un soleil : la Plante reste affaiblie et le soin continue. Sous Mer Primaire ou Souffle Delta, puis
+  sous un ciel dégagé, la Plante retrouve sa puissance et le porteur n'est plus soigné.
+- **Ciel Gris et Air Lock** : ils annulent les effets du soleil, y compris le soin. Les capacités Eau restent
+  normales et la Plante reste affaiblie, car le soleil continue de briller.
+- **Parapluie Solide** : son porteur n'est pas soigné.
+- **Deux Soleil Estival en jeu** : la Plante reste à 50 %, et le soleil continue si un seul des deux sort.
+- **Brise Moule** n'ignore pas Soleil Estival.
+- **Buée Ardente** est déjà renforcée par le soleil : le talent ne s'y ajoute pas.
+- **Roche Chaude** ne sert à rien avec ce talent, puisque le soleil est déjà permanent.
+
+### Messages en combat
+
+- À l'entrée : « Le soleil estival brille sur le combat ! »
 
 ## Ajouter un talent
 

@@ -1,0 +1,175 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('primarina_solstice', 'cry')",
+    "faint": "q.bedrock_primary('primarina_solstice', 'faint', q.curve('one'))"
+  },
+  "portraitScale": 2.24,
+  "portraitTranslation": [
+    -0.78,
+    0.86,
+    0
+  ],
+  "poses": {
+    "mount-float": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "condition": "q.is_ridden",
+      "isTouchingWater": true,
+      "transformTicks": 5,
+      "animations": [
+        "q.bedrock('primarina_solstice', 'water_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "mount-swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "condition": "q.is_ridden",
+      "isTouchingWater": true,
+      "transformTicks": 5,
+      "animations": [
+        "q.bedrock('primarina_solstice', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "mount-jump": {
+      "poseTypes": [
+        "FLOAT",
+        "SWIM"
+      ],
+      "condition": "q.is_ridden",
+      "isTouchingWater": false,
+      "transformTicks": 5,
+      "animations": [
+        "q.bedrock('primarina_solstice', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "mount-standing": {
+      "poseTypes": [
+        "STAND"
+      ],
+      "condition": "q.is_ridden",
+      "isTouchingWater": false,
+      "transformTicks": 5,
+      "animations": [
+        "q.bedrock('primarina_solstice', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "mount-walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "condition": "q.is_ridden",
+      "isTouchingWater": false,
+      "transformTicks": 5,
+      "animations": [
+        "q.bedrock('primarina_solstice', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "condition": "!q.is_ridden",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('primarina_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "float": {
+      "condition": "!q.is_ridden",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('primarina_solstice', 'water_idle')"
+      ],
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('primarina_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ]
+    },
+    "standing": {
+      "condition": "!q.is_ridden",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('primarina_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "swim": {
+      "condition": "!q.is_ridden",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('primarina_solstice', 'water_swim')"
+      ],
+      "poseTypes": [
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    },
+    "walking": {
+      "condition": "!q.is_ridden",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('primarina_solstice', 'ground_walk')"
+      ],
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('primarina_solstice', 'blink')"
+      ]
+    }
+  },
+  "profileScale": 0.43,
+  "profileTranslation": [
+    0.02,
+    1.03,
+    0
+  ],
+  "rootBone": "primarina"
+}

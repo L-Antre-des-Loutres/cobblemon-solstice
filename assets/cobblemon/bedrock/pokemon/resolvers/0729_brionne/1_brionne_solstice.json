@@ -1,0 +1,48 @@
+{
+  "species": "cobblemon:brionne",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:brionne_solstice",
+      "model": "cobblemon:brionne_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0729_brionne/brionne_solstice.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0729_brionne/brionne_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0729_brionne/brionne_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0729_brionne/brionne_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0729_brionne/brionne_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}
