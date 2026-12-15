@@ -13,6 +13,8 @@
   "cobblemon.battle.activate.summersun": "Le soleil estival brille sur le combat !",
   "cobblemon.move.frozenleaf": "Feuille Glacée",
   "cobblemon.move.frozenleaf.desc": "Le lanceur projette sur la cible des feuilles couvertes de glace, ce qui peut la geler.",
+  "cobblemon.move.coralcascade": "Cascade Corail",
+  "cobblemon.move.coralcascade.desc": "Le lanceur abat sur la cible une vague chargée d'éclats de corail, qui restent plantés autour de l'ennemi comme des picots.",
   "cobblemon.ui.pokedex.region.solstice": "Solstice",
   "cobblemon.ui.pokedex.info.form.solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.turtwig-solstice": "Forme de Solstice",

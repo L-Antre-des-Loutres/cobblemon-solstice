@@ -13,6 +13,8 @@
   "cobblemon.battle.activate.summersun": "The summer sun blazes over the battle!",
   "cobblemon.move.frozenleaf": "Frozen Leaf",
   "cobblemon.move.frozenleaf.desc": "The user hurls ice-covered leaves at the target. This may also leave the target frozen.",
+  "cobblemon.move.coralcascade": "Coral Cascade",
+  "cobblemon.move.coralcascade.desc": "The user crashes a wave full of coral shards down on the target. The shards stay scattered around the opposing team as spikes.",
   "cobblemon.ui.pokedex.region.solstice": "Solstice",
   "cobblemon.ui.pokedex.info.form.solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.turtwig-solstice": "Solstice Form",

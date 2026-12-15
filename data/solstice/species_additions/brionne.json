@@ -154,7 +154,9 @@
           "variant": "level_up",
           "result": "primarina solstice",
           "consumeHeldItem": false,
-          "learnableMoves": [],
+          "learnableMoves": [
+            "coralcascade"
+          ],
           "requirements": [
             {
               "variant": "level",
