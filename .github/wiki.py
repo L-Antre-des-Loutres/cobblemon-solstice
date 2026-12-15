@@ -299,6 +299,8 @@ def main(wiki):
     accueil += "\n## Nouveautés de combat\n\n- [[Talents]]\n- [[Attaques]]\n"
     menu += "\n**Combat**\n\n- [[Talents]]\n- [[Attaques]]\n"
     pages["Home"], pages["_Sidebar"] = accueil, menu
+    # Pied de page commun à tous les wikis de L'Antre des Loutres.
+    pages["_Footer"] = (RACINE / "docs/footer.md").read_text(encoding="utf-8")
 
     fichiers = {nom.replace(" ", "-") + ".md": contenu for nom, contenu in pages.items()}
     for ancien in wiki.glob("*.md"):
