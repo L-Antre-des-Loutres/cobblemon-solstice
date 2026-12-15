@@ -10,15 +10,18 @@
   /* La neige tombe et devient permanente (durée 0), même s'il neigeait déjà. */
   onStart(pokemon) {
     this.add("-activate", pokemon, "ability: Polar Night");
+    pokemon.abilityState.solsticeEntry = true;
     this.field.setWeather("snow");
+    pokemon.abilityState.solsticeEntry = false;
     if (this.field.weather === "snow") {
       this.field.weatherState.duration = 0;
       this.field.weatherState.source = pokemon;
     }
   },
 
-  /* Seules la neige et les météos extrêmes peuvent s'installer. */
+  /* Seules la neige, les météos extrêmes et l'arrivée d'un Soleil Estival peuvent s'installer. */
   onAnySetWeather(target, source, weather) {
+    if (source && source.abilityState.solsticeEntry) return;
     if (!["snow", "desolateland", "primordialsea", "deltastream"].includes(weather.id)) return false;
   },
 

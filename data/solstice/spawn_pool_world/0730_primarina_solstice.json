@@ -1,0 +1,38 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "primarina-solstice-1",
+      "pokemon": "primarina solstice",
+      "presets": [
+        "water"
+      ],
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "ultra-rare",
+      "level": "34-53",
+      "weight": 2.0,
+      "condition": {
+        "biomes": ["#solstice:coral_coast"],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    },
+    {
+      "id": "primarina-solstice-2",
+      "pokemon": "primarina solstice",
+      "type": "pokemon",
+      "spawnablePositionType": "fishing",
+      "bucket": "ultra-rare",
+      "level": "34-53",
+      "weight": 4.0,
+      "condition": {
+        "biomes": ["#solstice:coral_coast"],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    }
+  ]
+}

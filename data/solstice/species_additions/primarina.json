@@ -1,0 +1,241 @@
+{
+  "target": "cobblemon:primarina",
+  "forms": [
+    {
+      "name": "Solstice",
+      "aspects": [
+        "solstice"
+      ],
+      "labels": [
+        "gen7",
+        "solstice_form"
+      ],
+      "pokedex": [
+        "solstice.species.primarina-solstice.desc"
+      ],
+      "primaryType": "water",
+      "secondaryType": "rock",
+      "abilities": [
+        "summersun",
+        "h:solidrock"
+      ],
+      "baseStats": {
+        "hp": 80,
+        "attack": 64,
+        "defence": 104,
+        "special_attack": 126,
+        "special_defence": 106,
+        "speed": 50
+      },
+      "evYield": {
+        "hp": 0,
+        "attack": 0,
+        "defence": 0,
+        "special_attack": 3,
+        "special_defence": 0,
+        "speed": 0
+      },
+      "maleRatio": 0.875,
+      "height": 18,
+      "weight": 1600,
+      "baseScale": 0.85,
+      "hitbox": {
+        "width": 1.8,
+        "height": 1.9,
+        "fixed": false
+      },
+      "moves": [
+        "1:pound",
+        "1:watergun",
+        "1:growl",
+        "1:doubleslap",
+        "1:rockthrow",
+        "9:aquajet",
+        "12:rockpolish",
+        "15:ancientpower",
+        "20:sing",
+        "25:bubblebeam",
+        "30:encore",
+        "37:powergem",
+        "44:hypervoice",
+        "48:earthpower",
+        "53:meteorbeam",
+        "58:hydropump",
+        "egg:aquaring",
+        "egg:captivate",
+        "egg:doubleslap",
+        "egg:lifedew",
+        "egg:perishsong",
+        "tm:acrobatics",
+        "tm:amnesia",
+        "tm:ancientpower",
+        "tm:aquatail",
+        "tm:bodyslam",
+        "tm:brine",
+        "tm:bulldoze",
+        "tm:calmmind",
+        "tm:chillingwater",
+        "tm:covet",
+        "tm:dive",
+        "tm:earthpower",
+        "tm:echoedvoice",
+        "tm:encore",
+        "tm:endure",
+        "tm:energyball",
+        "tm:facade",
+        "tm:flipturn",
+        "tm:gigaimpact",
+        "tm:haze",
+        "tm:helpinghand",
+        "tm:hydrocannon",
+        "tm:hydropump",
+        "tm:hyperbeam",
+        "tm:hypervoice",
+        "tm:icebeam",
+        "tm:irondefense",
+        "tm:irontail",
+        "tm:lightscreen",
+        "tm:liquidation",
+        "tm:magiccoat",
+        "tm:meteorbeam",
+        "tm:powergem",
+        "tm:protect",
+        "tm:psychic",
+        "tm:psychicnoise",
+        "tm:psychup",
+        "tm:raindance",
+        "tm:reflect",
+        "tm:rest",
+        "tm:rockblast",
+        "tm:rockpolish",
+        "tm:rockslide",
+        "tm:rocktomb",
+        "tm:sandstorm",
+        "tm:scorchingsands",
+        "tm:shadowball",
+        "tm:sleeptalk",
+        "tm:smackdown",
+        "tm:solarbeam",
+        "tm:stealthrock",
+        "tm:stoneedge",
+        "tm:storedpower",
+        "tm:substitute",
+        "tm:sunnyday",
+        "tm:surf",
+        "tm:swift",
+        "tm:terablast",
+        "tm:uproar",
+        "tm:waterfall",
+        "tm:waterpledge",
+        "tm:waterpulse",
+        "tm:weatherball",
+        "tm:whirlpool",
+        "tm:wonderroom",
+        "tm:workup",
+        "tutor:aquatail",
+        "tutor:calmmind",
+        "tutor:covet",
+        "tutor:dive",
+        "tutor:earthpower",
+        "tutor:energyball",
+        "tutor:flipturn",
+        "tutor:gigaimpact",
+        "tutor:helpinghand",
+        "tutor:hydrocannon",
+        "tutor:hyperbeam",
+        "tutor:hypervoice",
+        "tutor:icebeam",
+        "tutor:irondefense",
+        "tutor:irontail",
+        "tutor:liquidation",
+        "tutor:magiccoat",
+        "tutor:meteorbeam",
+        "tutor:psychic",
+        "tutor:rest",
+        "tutor:rockslide",
+        "tutor:scorchingsands",
+        "tutor:shadowball",
+        "tutor:sleeptalk",
+        "tutor:stealthrock",
+        "tutor:swift",
+        "tutor:uproar",
+        "tutor:waterpledge",
+        "tutor:waterpulse",
+        "tutor:wonderroom",
+        "legacy:attract",
+        "legacy:confide",
+        "legacy:doubleteam",
+        "legacy:frustration",
+        "legacy:hiddenpower",
+        "legacy:return",
+        "legacy:round",
+        "legacy:scald",
+        "legacy:snore",
+        "legacy:swagger",
+        "legacy:toxic"
+      ],
+      "evolutions": [],
+      "battleOnly": false,
+      "riding": {
+        "behaviours": {
+          "LIQUID": {
+            "key": "cobblemon:liquid/dolphin",
+            "rideSounds": [
+              {
+                "muffleEnabled": true,
+                "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
+                "playForNonPassengers": false,
+                "playForPassengers": true,
+                "soundLocation": "cobblemon:ride.loop.water_surface.stereo",
+                "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
+              },
+              {
+                "muffleEnabled": true,
+                "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
+                "playForNonPassengers": true,
+                "playForPassengers": false,
+                "soundLocation": "cobblemon:ride.loop.water_surface.mono",
+                "submerged": false,
+                "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
+              },
+              {
+                "muffleEnabled": true,
+                "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
+                "playForNonPassengers": false,
+                "playForPassengers": true,
+                "soundLocation": "cobblemon:ride.loop.underwater.stereo",
+                "submerged": true,
+                "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
+              }
+            ],
+            "stats": {
+              "ACCELERATION": "40-60",
+              "JUMP": "30-50",
+              "SKILL": "50-75",
+              "SPEED": "35-60",
+              "STAMINA": "50-75"
+            }
+          },
+          "LAND": {
+            "canJump": false,
+            "canSprint": false,
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "10-40",
+              "JUMP": "10-40",
+              "SKILL": "80-100",
+              "SPEED": "10-40",
+              "STAMINA": "10-40"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      }
+    }
+  ]
+}

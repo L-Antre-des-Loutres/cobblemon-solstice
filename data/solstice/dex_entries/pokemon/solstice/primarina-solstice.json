@@ -1,0 +1,15 @@
+{
+  "id": "solstice:primarina-solstice",
+  "speciesId": "cobblemon:primarina",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

@@ -1,0 +1,48 @@
+{
+  "species": "cobblemon:primarina",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:primarina_solstice",
+      "model": "cobblemon:primarina_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0730_primarina/primarina_solstice.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0730_primarina/primarina_solstice_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0730_primarina/primarina_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "crystals",
+          "texture": "cobblemon:textures/pokemon/0730_primarina/primarina_solstice_shiny_crystals.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0730_primarina/primarina_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

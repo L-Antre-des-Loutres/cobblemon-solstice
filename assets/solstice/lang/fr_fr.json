@@ -2,14 +2,19 @@
   "solstice.species.turtwig-solstice.desc": "TODO : description Pokédex de Tortipouss de Solstice.",
   "solstice.species.grotle-solstice.desc": "TODO : description Pokédex de Boskara de Solstice.",
   "solstice.species.torterra-solstice.desc": "TODO : description Pokédex de Torterra de Solstice.",
+  "solstice.species.primarina-solstice.desc": "Au solstice d'été, son chant fait briller le soleil jusqu'au cœur de la nuit. Des récifs entiers poussent sur sa queue de pierre.",
   "cobblemon.ability.polarnight": "Nuit Polaire",
   "cobblemon.ability.polarnight.desc": "Fait tomber une neige qui dure tant que le Pokémon est au combat. Affaiblit les capacités Feu.",
   "cobblemon.battle.activate.polarnight": "La nuit polaire tombe sur le combat !",
+  "cobblemon.ability.summersun": "Soleil Estival",
+  "cobblemon.ability.summersun.desc": "Fait briller un soleil qui dure tant que le Pokémon est au combat. Le soleil le soigne peu à peu et n'affaiblit pas ses capacités Eau. Affaiblit les capacités Plante.",
+  "cobblemon.battle.activate.summersun": "Le soleil estival brille sur le combat !",
   "cobblemon.move.frozenleaf": "Feuille Glacée",
   "cobblemon.move.frozenleaf.desc": "Le lanceur projette sur la cible des feuilles couvertes de glace, ce qui peut la geler.",
   "cobblemon.ui.pokedex.region.solstice": "Solstice",
   "cobblemon.ui.pokedex.info.form.solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.turtwig-solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.grotle-solstice": "Forme de Solstice",
-  "cobblemon.ui.pokedex.info.form.torterra-solstice": "Forme de Solstice"
+  "cobblemon.ui.pokedex.info.form.torterra-solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.primarina-solstice": "Forme de Solstice"
 }
