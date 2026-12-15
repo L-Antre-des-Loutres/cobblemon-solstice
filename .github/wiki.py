@@ -34,7 +34,7 @@ STATS = {
     "special_defence": "Défense Spéciale",
     "speed": "Vitesse",
 }
-RARETES = {"common": "Commun", "uncommon": "Peu commun", "rare": "Rare", "ultra-rare": "Ultra-rare"}
+RARETES = {"common": "Commun", "uncommon": "Peu commun", "rare": "Rare", "ultra-rare": "Ultra-rare", "boss": "Boss"}
 METHODES = {
     "grounded": "Sauvage, au sol",
     "submerged": "Sauvage, sous l'eau",
@@ -192,14 +192,29 @@ def biomes(liste):
 
 def apparitions(p):
     lignes = []
-    for fichier in sorted((DATA / "spawn_pool_world").glob("*.json")):
+    for fichier in sorted((DATA / "spawn_pool_world").rglob("*.json")):
         contenu = lire(fichier)
         for s in contenu["spawns"] if contenu.get("enabled", True) else []:
-            if s.get("pokemon", "").split(" ")[:2] == [p.espece, "solstice"]:
-                lieux = ", ".join(biomes(s.get("condition", {}).get("biomes", [])))
-                niveaux = str(s["level"]).replace("-", " à ")
-                methode = s.get("spawnablePositionType", "grounded")
-                lignes.append([METHODES.get(methode, methode), RARETES.get(s["bucket"], s["bucket"]), niveaux, nombre(s["weight"]), lieux])
+            lieux = ", ".join(biomes(s.get("condition", {}).get("biomes", [])))
+            methode = s.get("spawnablePositionType", "grounded")
+            methode = METHODES.get(methode, methode)
+            rarete = RARETES.get(s["bucket"], s["bucket"])
+            # Une horde n'a pas de « pokemon » : ses membres sont dans « herdablePokemon ».
+            membres = s.get("herdablePokemon", [s])
+            for m in membres:
+                if m.get("pokemon", "").split(" ")[:2] != [p.espece, "solstice"]:
+                    continue
+                niveau_horde = s.get("level", s.get("levelRange"))
+                niveaux = niveau_horde if m.get("isLeader") else m.get("levelRange", niveau_horde)
+                niveaux = str(niveaux).replace("-", " à ")
+                alpha = any("alpha=true" in x.get("pokemon", "") for x in membres)
+                if m is s:
+                    texte = methode
+                elif m.get("isLeader"):
+                    texte = f"Chef de horde{' alpha' if alpha else ''} ({methode[0].lower()}{methode[1:]})"
+                else:
+                    texte = f"En horde{' alpha' if alpha else ''} ({methode[0].lower()}{methode[1:]})"
+                lignes.append([texte, rarete, niveaux, nombre(s["weight"]), lieux])
     if not lignes:
         return ""
     return "## Apparitions\n\n" + tableau(["Méthode", "Rareté", "Niveaux", "Poids", "Biomes"], lignes)
