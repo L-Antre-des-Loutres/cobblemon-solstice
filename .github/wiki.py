@@ -290,12 +290,12 @@ def main(wiki):
     pages["Attaques"] = page_docs("attaques")
 
     accueil = "Cobblemon Solstice ajoute à Cobblemon des formes régionales inspirées des solstices.\n"
-    menu = "[[Accueil|Home]]\n"
     for nom, membres in groupes.items():
         accueil += f"\n## Famille {nom}\n\n" + tableau(
             [p.lien for p in membres], [[vignette(p) for p in membres], [types(p, txt) for p in membres]], centre=True
         )
-        menu += f"\n**Famille {nom}**\n\n" + "".join(f"- {p.lien}\n" for p in membres)
+    # « tous » suit déjà l'ordre du Pokédex Solstice.
+    menu = "[[Accueil|Home]]\n\n**Pokémon**\n\n" + "".join(f"- {p.lien}\n" for p in tous.values())
     accueil += "\n## Nouveautés de combat\n\n- [[Talents]]\n- [[Attaques]]\n"
     menu += "\n**Combat**\n\n- [[Talents]]\n- [[Attaques]]\n"
     pages["Home"], pages["_Sidebar"] = accueil, menu
