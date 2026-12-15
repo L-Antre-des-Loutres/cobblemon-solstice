@@ -35,6 +35,14 @@ STATS = {
     "speed": "Vitesse",
 }
 RARETES = {"common": "Commun", "uncommon": "Peu commun", "rare": "Rare", "ultra-rare": "Ultra-rare"}
+METHODES = {
+    "grounded": "Sauvage, au sol",
+    "submerged": "Sauvage, sous l'eau",
+    "surface": "Sauvage, à la surface de l'eau",
+    "seafloor": "Sauvage, au fond de l'eau",
+    "lavafloor": "Sauvage, dans la lave",
+    "fishing": "Pêche",
+}
 BIOMES = {
     "minecraft:snowy_plains": "plaines enneigées",
     "minecraft:snowy_taiga": "taïga enneigée",
@@ -190,10 +198,11 @@ def apparitions(p):
             if s.get("pokemon", "").split(" ")[:2] == [p.espece, "solstice"]:
                 lieux = ", ".join(biomes(s.get("condition", {}).get("biomes", [])))
                 niveaux = str(s["level"]).replace("-", " à ")
-                lignes.append([RARETES.get(s["bucket"], s["bucket"]), niveaux, nombre(s["weight"]), lieux])
+                methode = s.get("spawnablePositionType", "grounded")
+                lignes.append([METHODES.get(methode, methode), RARETES.get(s["bucket"], s["bucket"]), niveaux, nombre(s["weight"]), lieux])
     if not lignes:
         return ""
-    return "## Apparitions\n\n" + tableau(["Rareté", "Niveaux", "Poids", "Biomes"], lignes)
+    return "## Apparitions\n\n" + tableau(["Méthode", "Rareté", "Niveaux", "Poids", "Biomes"], lignes)
 
 
 def attaques(p, tous, txt):
