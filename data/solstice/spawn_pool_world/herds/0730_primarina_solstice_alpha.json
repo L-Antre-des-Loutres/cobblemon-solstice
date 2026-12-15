@@ -1,0 +1,119 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "primarina-solstice-alpha-1",
+      "type": "pokemon-herd",
+      "presets": [
+        "natural"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "boss",
+      "levelRange": "32-100",
+      "maxHerdSize": 7,
+      "weight": 10.0,
+      "herdablePokemon": [
+        {
+          "pokemon": "primarina solstice held_item=cobblemon:water_gem alpha=true",
+          "isLeader": true,
+          "isFollower": false,
+          "levelRange": "1-100",
+          "maxTimes": 1,
+          "weight": 30.0
+        },
+        {
+          "pokemon": "popplio solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "8-29",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 7,
+          "weight": 80.0
+        },
+        {
+          "pokemon": "brionne solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "19-38",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 5,
+          "weight": 70.0
+        },
+        {
+          "pokemon": "primarina solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "35-48",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 3,
+          "weight": 50.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#solstice:coral_coast"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    },
+    {
+      "id": "primarina-solstice-alpha-2",
+      "type": "pokemon-herd",
+      "presets": [
+        "water"
+      ],
+      "spawnablePositionType": "submerged",
+      "bucket": "boss",
+      "levelRange": "32-100",
+      "maxHerdSize": 7,
+      "weight": 10.0,
+      "herdablePokemon": [
+        {
+          "pokemon": "primarina solstice held_item=cobblemon:water_gem alpha=true",
+          "isLeader": true,
+          "isFollower": false,
+          "levelRange": "1-100",
+          "maxTimes": 1,
+          "weight": 30.0
+        },
+        {
+          "pokemon": "popplio solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "8-29",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 7,
+          "weight": 80.0
+        },
+        {
+          "pokemon": "brionne solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "19-38",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 5,
+          "weight": 70.0
+        },
+        {
+          "pokemon": "primarina solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "35-48",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 3,
+          "weight": 50.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#solstice:coral_coast"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    }
+  ]
+}
