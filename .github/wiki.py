@@ -47,6 +47,10 @@ BIOMES = {
     "minecraft:savanna_plateau": "plateau de savane",
     "minecraft:badlands": "badlands",
     "minecraft:sunflower_plains": "plaines de tournesols",
+    "minecraft:beach": "plage",
+    "#cobblemon:is_warm_ocean": "océans chauds (récifs de corail)",
+    "wythers:tropical_beach": "plage tropicale (Wythers)",
+    "biomesoplenty:tropics": "tropiques (Biomes O' Plenty)",
 }
 AUTRES_ATTAQUES = {"egg": "Par reproduction", "tm": "Par CT", "tutor": "Par maître des capacités", "legacy": "Héritées"}
 
@@ -169,6 +173,8 @@ def stats(p):
 def biomes(liste):
     noms = []
     for b in liste:
+        if isinstance(b, dict):  # entrée optionnelle : {"id": ..., "required": false}
+            b = b["id"]
         if b.startswith("#solstice:"):
             noms += biomes(lire(DATA / f"tags/worldgen/biome/{b.split(':')[1]}.json")["values"])
         else:
