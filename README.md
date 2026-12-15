@@ -25,7 +25,7 @@ Relance ensuite le monde : `/reload` ne suffit pas.
 
 ## Documentation
 
-Tout le détail est sur le wiki.
+Tout le détail est sur le [wiki](https://github.com/matheo-1712/cobblemon-solstice/wiki).
 
 ## Licence
 
