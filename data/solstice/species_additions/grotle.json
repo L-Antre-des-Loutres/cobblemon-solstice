@@ -14,6 +14,7 @@
         "solstice.species.grotle-solstice.desc"
       ],
       "primaryType": "grass",
+      "secondaryType": "ice",
       "abilities": [
         "overgrow",
         "h:shellarmor"

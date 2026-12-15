@@ -14,6 +14,7 @@
         "solstice.species.turtwig-solstice.desc"
       ],
       "primaryType": "grass",
+      "secondaryType": "ice",
       "abilities": [
         "overgrow",
         "h:shellarmor"
