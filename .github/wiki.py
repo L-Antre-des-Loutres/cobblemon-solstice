@@ -273,11 +273,36 @@ def vignette(p):
     return f'<a href="{ADRESSE}/{p.nom.replace(" ", "-")}">{balise(p, f"{p.espece}.png", 200)}</a>'
 
 
-def page_docs(nom):
-    """Reprend docs/<nom>.md, sans son titre (le wiki l'affiche déjà) et avec des liens de wiki."""
+def details_docs(nom):
+    """Les sections de docs/<nom>.md, sans le titre, le tableau du haut ni « Ajouter … » (réservé aux développeurs)."""
     texte = (RACINE / f"docs/{nom}.md").read_text(encoding="utf-8")
-    texte = re.sub(r"\A# .*\n+", "", texte)
-    return re.sub(r"\]\((talents|attaques)\.md", lambda m: f"]({m[1].capitalize()}", texte)
+    texte = re.sub(r"\n## Ajouter .*", "\n", texte, flags=re.S)
+    debut = texte.find("\n## ")
+    texte = texte[debut + 1:] if debut >= 0 else ""
+    return re.sub(r"\]\((talents|attaques)\.md", lambda m: f"]({m[1].capitalize()}", texte).strip() + "\n"
+
+
+def page_combat(dossier, cle, titre, intro, porteurs, tous, txt):
+    """Tableau Nom | Effet | Identifiant | Pokémon, puis le détail de chaque entrée tiré de docs/."""
+    lignes = []
+    for script in (DATA / dossier).glob("*.js"):
+        identifiant = script.stem
+        nom = txt.get(f"cobblemon.{cle}.{identifiant}", identifiant)
+        effet = txt.get(f"cobblemon.{cle}.{identifiant}.desc", "")
+        liens = ", ".join(p.lien for p in tous.values() if porteurs(p, identifiant)) or "-"
+        lignes.append([f"**{nom}**", effet, f"`{identifiant}`", liens])
+    lignes.sort(key=lambda l: sans_accent(l[0]))
+    page = f"{intro}\n\n" + tableau(["Nom", "Effet", "Identifiant", "Pokémon"], lignes) if lignes else ""
+    details = details_docs(titre.lower())
+    return page + ("\n" + details if details.strip() else "")
+
+
+def a_le_talent(p, identifiant):
+    return any(a.removeprefix("h:") == identifiant for a in p.forme.get("abilities", []))
+
+
+def a_l_attaque(p, identifiant):
+    return any(m.split(":")[-1] == identifiant for m in p.forme.get("moves", []))
 
 
 def main(wiki):
@@ -286,8 +311,12 @@ def main(wiki):
     groupes = familles(tous)
 
     pages = {p.nom: page_pokemon(p, tous, txt) for p in tous.values()}
-    pages["Talents"] = page_docs("talents")
-    pages["Attaques"] = page_docs("attaques")
+    pages["Talents"] = page_combat(
+        "abilities", "ability", "Talents", "Les talents inédits de Cobblemon Solstice.", a_le_talent, tous, txt
+    )
+    pages["Attaques"] = page_combat(
+        "moves", "move", "Attaques", "Les attaques inédites de Cobblemon Solstice.", a_l_attaque, tous, txt
+    )
 
     accueil = "Cobblemon Solstice ajoute à Cobblemon des formes régionales inspirées des solstices.\n"
     for nom, membres in groupes.items():
