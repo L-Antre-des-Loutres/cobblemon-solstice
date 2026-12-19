@@ -220,6 +220,29 @@ def apparitions(p):
     return "## Apparitions\n\n" + tableau(["Méthode", "Rareté", "Niveaux", "Poids", "Biomes"], lignes)
 
 
+def objet(o, txt):
+    """Nom d'un objet de recette : un identifiant, ou un objet marqué {"solstice": ...} pour une variante Solstice."""
+    if isinstance(o, str):
+        return txt.get("item." + o.replace(":", "."), f"`{o}`")
+    variante = o.get("components", {}).get("minecraft:custom_data", {}).get("solstice")
+    if variante:
+        return txt.get(f"item.solstice.{variante}_solstice", f"`{variante}`")
+    return objet(o["items"], txt)
+
+
+def fossiles(p, txt):
+    """Les recettes de data/solstice/fossils/ qui ramènent ce Pokémon à la vie."""
+    lignes = []
+    for fichier in sorted((DATA / "fossils").glob("*.json")) if (DATA / "fossils").exists() else []:
+        contenu = lire(fichier)
+        if contenu["result"].split(" ")[:2] != [p.espece, "solstice"]:
+            continue
+        lignes.append(["Machine à fossiles", " + ".join(objet(o, txt) for o in contenu["fossils"])])
+    if not lignes:
+        return ""
+    return "## Obtention\n\n" + tableau(["Méthode", "Objets"], lignes)
+
+
 def attaques(p, tous, txt):
     niveaux, autres = [], {cle: [] for cle in AUTRES_ATTAQUES}
     for evo in tous[p.avant].forme.get("evolutions", []) if p.avant in tous else []:
@@ -251,6 +274,7 @@ def page_pokemon(p, tous, txt):
         fiche(p, tous, txt),
         stats(p),
         apparitions(p),
+        fossiles(p, txt),
         attaques(p, tous, txt),
     ]
     return "\n".join(b for b in blocs if b)

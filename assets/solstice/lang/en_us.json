@@ -32,5 +32,7 @@
   "cobblemon.ui.pokedex.info.form.brionne-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.primarina-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.archen-solstice": "Solstice Form",
-  "cobblemon.ui.pokedex.info.form.archeops-solstice": "Solstice Form"
+  "cobblemon.ui.pokedex.info.form.archeops-solstice": "Solstice Form",
+  "item.solstice.plume_fossil_solstice": "Solstice Plume Fossil",
+  "item.solstice.plume_fossil_solstice.desc": "A fossil feather locked in ice that never melts."
 }

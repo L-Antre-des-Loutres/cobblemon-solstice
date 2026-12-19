@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cobblemon:item/fossils/plume_fossil"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 566001
+      },
+      "model": "solstice:item/plume_fossil_solstice"
+    }
+  ]
+}

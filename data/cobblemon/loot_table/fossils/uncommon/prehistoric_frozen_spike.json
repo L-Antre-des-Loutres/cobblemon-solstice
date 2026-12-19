@@ -1,0 +1,96 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "cobblemon:everstone",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "name": "cobblemon:icy_rock",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "name": "cobblemon:never_melt_ice",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:razor_claw",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:fossilized_fish",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:claw_fossil",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:sail_fossil",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:fossilized_dino",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cobblemon:plume_fossil",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "item.solstice.plume_fossil_solstice"
+              }
+            },
+            {
+              "function": "minecraft:set_lore",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "translate": "item.solstice.plume_fossil_solstice.desc",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{solstice:\"plume_fossil\"}"
+            },
+            {
+              "function": "minecraft:set_custom_model_data",
+              "value": 566001
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:rarity": "rare"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cobblemon:vivichoke_seeds",
+          "type": "minecraft:item",
+          "weight": 10
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "cobblemon:fossils/uncommon/prehistoric_frozen_spike",
+  "type": "minecraft:archaeology"
+}

@@ -1,0 +1,11 @@
+{
+  "fossils": [
+    {
+      "items": "cobblemon:plume_fossil",
+      "components": {
+        "minecraft:lore": []
+      }
+    }
+  ],
+  "result": "archen"
+}

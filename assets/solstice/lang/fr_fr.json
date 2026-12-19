@@ -32,5 +32,7 @@
   "cobblemon.ui.pokedex.info.form.brionne-solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.primarina-solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.archen-solstice": "Forme de Solstice",
-  "cobblemon.ui.pokedex.info.form.archeops-solstice": "Forme de Solstice"
+  "cobblemon.ui.pokedex.info.form.archeops-solstice": "Forme de Solstice",
+  "item.solstice.plume_fossil_solstice": "Fossile Plume Solstice",
+  "item.solstice.plume_fossil_solstice.desc": "Une plume fossile prise dans une glace qui ne fond jamais."
 }
