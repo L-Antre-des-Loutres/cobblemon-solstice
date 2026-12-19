@@ -1,0 +1,20 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["glacialdive", "aerialace", "physical"] },
+    { "type": "pause", "pause": 0.1 },
+    { "type": "entity_molang", "expressions": ["q.play_animation(q.bedrock_stateful('aerialace', 'actor'))"] },
+    { "type": "pause", "pause": 0.7 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.aerialace.actor_1');"] },
+    { "type": "pause", "pause": 0.45 },
+    { "type": "entity_particles", "effect": "cobblemon:icepunch_target", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetburst", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "pause", "pause": 0.1 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.icepunch.target');"] },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 0.25 },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetfrost", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.icebeam.target_2');"] },
+    { "type": "pause", "pause": 1.4 }
+  ]
+}

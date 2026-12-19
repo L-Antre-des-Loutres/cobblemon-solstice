@@ -1,0 +1,50 @@
+{
+  "species": "cobblemon:archen",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:archen_solstice",
+      "model": "cobblemon:archen_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0566_archen/archen_solstice.png",
+      "layers": [
+        {
+          "name": "ice",
+          "texture": "cobblemon:textures/pokemon/0566_archen/archen_solstice_ice.png",
+          "emissive": true,
+          "translucent": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0566_archen/archen_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "ice",
+          "texture": "cobblemon:textures/pokemon/0566_archen/archen_solstice_shiny_ice.png",
+          "emissive": true,
+          "translucent": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0566_archen/archen_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

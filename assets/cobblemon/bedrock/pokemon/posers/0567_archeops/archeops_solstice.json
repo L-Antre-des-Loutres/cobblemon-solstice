@@ -1,0 +1,287 @@
+{
+  "rootBone": "archeops",
+  "portraitScale": 1.51,
+  "portraitTranslation": [
+    -1.19,
+    1.15,
+    0.0
+  ],
+  "profileScale": 0.49,
+  "profileTranslation": [
+    -0.04,
+    0.97,
+    -6.0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('archeops_solstice', 'cry')"
+  },
+  "firstPersonCameraOffset": {
+    "seat_1": [
+      0,
+      0.45,
+      0
+    ]
+  },
+  "poses": {
+    "battle-flying": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'air_idle')"
+      ],
+      "isBattle": true,
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('archeops_solstice', 'air_cry')"
+      },
+      "poseTypes": [
+        "HOVER"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "isTouchingWater": false,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "fly": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'air_fly')",
+        {
+          "animation": "q.bedrock('archeops_solstice', 'ride_air_fly')",
+          "condition": "q.is_ridden"
+        }
+      ],
+      "condition": "!q.is_gliding",
+      "isBattle": false,
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('archeops_solstice', 'air_cry')"
+      },
+      "poseTypes": [
+        "FLY"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "glide": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'air_glide')",
+        "q.bedrock('archeops_solstice', 'ride_dive')",
+        {
+          "animation": "q.bedrock('archeops_solstice', 'ride_air_glide')",
+          "condition": "q.is_ridden"
+        }
+      ],
+      "condition": "q.is_gliding",
+      "isBattle": false,
+      "poseTypes": [
+        "FLY"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "hover": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'air_idle')"
+      ],
+      "isBattle": false,
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('archeops_solstice', 'air_cry')"
+      },
+      "poseTypes": [
+        "HOVER"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "jump": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'ride_jump')"
+      ],
+      "condition": "q.in_air",
+      "poseTypes": [
+        "STAND",
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ],
+      "transformTicks": 5,
+      "transformToTicks": 5
+    },
+    "portrait": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "isTouchingWater": false,
+      "poseTypes": [
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "running": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'ground_run')",
+        {
+          "animation": "q.bedrock('archeops_solstice', 'ride_ground_run')",
+          "condition": "q.is_ridden"
+        }
+      ],
+      "condition": "!q.in_air && q.is_sprinting",
+      "isBattle": false,
+      "isTouchingWater": false,
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('archeops_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "quirks": []
+    },
+    "standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'ground_idle')"
+      ],
+      "condition": "!q.in_air",
+      "isBattle": false,
+      "isTouchingWater": false,
+      "poseTypes": [
+        "STAND",
+        "NONE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')",
+        "q.bedrock_quirk('archeops_solstice', q.array('quirk', 'quirk2'), 30, 60, 1)"
+      ]
+    },
+    "surface_idle": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'surfacewater_idle')"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            23,
+            0
+          ]
+        }
+      ]
+    },
+    "surface_swim": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'surfacewater_swim')"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            23,
+            0
+          ]
+        }
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('archeops_solstice', 'ground_walk')",
+        {
+          "animation": "q.bedrock('archeops_solstice', 'ride_ground_walk')",
+          "condition": "q.is_ridden"
+        }
+      ],
+      "condition": "!q.in_air && !q.is_sprinting",
+      "isBattle": false,
+      "isTouchingWater": false,
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('archeops_solstice', 'blink')"
+      ]
+    }
+  },
+  "thirdPersonCameraOffset": {
+    "seat_1": [
+      0,
+      0.5,
+      0
+    ],
+    "seat_1_reverse": [
+      0,
+      0.5,
+      0
+    ]
+  },
+  "thirdPersonCameraOffsetNoViewBobbing": {
+    "seat_1": [
+      0,
+      0.5,
+      0
+    ],
+    "seat_1_reverse": [
+      0,
+      0.5,
+      0
+    ]
+  }
+}

@@ -4,6 +4,7 @@
 |---|---|---|---|
 | [Feuille Glacée](#feuille-glacée) | Frozen Leaf | `frozenleaf` | Torterra (évolution ou N.32) |
 | [Cascade Corail](#cascade-corail) | Coral Cascade | `coralcascade` | Oratoria Solstice (évolution ou N.34) |
+| [Piqué Glacial](#piqué-glacial) | Glacial Dive | `glacialdive` | Aéroptéryx Solstice (évolution ou N.37) |
 
 ## Feuille Glacée
 
@@ -45,6 +46,25 @@ Sous le Soleil Estival d'Oratoria, elle garde sa puissance normale au lieu de pe
 
 **Animation** : le jet d'Hydrocanon, puis les éclats de roche d'Éboulement sur la cible. Pour donner à
 un modèle sa propre animation, ajouter `coralcascade` dans les `animations` de son poser.
+
+## Piqué Glacial
+
+> Le lanceur fond sur la cible depuis le ciel, enveloppé de glace. S'il échoue, il s'écrase et se blesse gravement.
+
+| | |
+|---|---|
+| Type | Glace |
+| Catégorie | Physique, avec contact |
+| Puissance / Précision / PP | 100 / 95 % / 10 |
+| Effet | S'il échoue, le lanceur perd la moitié de ses PV max |
+
+Elle fonctionne comme Pied Voltige : la chute s'applique si l'attaque rate, si la cible se protège (Abri…) ou
+si elle n'a aucun effet. Garde Magik l'évite. Sous Gravité, elle ne peut pas être utilisée.
+
+Avec [Plumes Fêlées](talents.md#plumes-fêlées), chaque coup réussi coûte aussi 1/8 des PV, et un échec la moitié.
+
+**Animation** : le geste d'Aéropique, puis l'impact de Poing Glace et le givre de Laser Glace sur la cible. Pour
+donner à un modèle sa propre animation, ajouter `glacialdive` dans les `animations` de son poser.
 
 ## Ajouter une attaque
 
