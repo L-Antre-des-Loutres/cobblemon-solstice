@@ -1,0 +1,15 @@
+{
+  "id": "solstice:archeops-solstice",
+  "speciesId": "cobblemon:archeops",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}
