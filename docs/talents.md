@@ -4,6 +4,7 @@
 |---|---|---|---|
 | [Nuit Polaire](#nuit-polaire) | Polar Night | `polarnight` | Torterra |
 | [Soleil Estival](#soleil-estival) | Summer Sun | `summersun` | Oratoria Solstice |
+| [Plumes Fêlées](#plumes-fêlées) | Cracked Plumes | `crackedplumes` | Aéroptéryx Solstice |
 
 ## Nuit Polaire
 
@@ -84,6 +85,39 @@ sans attente. Lance-Soleil reste donc rapide, mais il perd lui aussi 50 %.
 ### Messages en combat
 
 - À l'entrée : « Le soleil estival brille sur le combat ! »
+
+## Plumes Fêlées
+
+> Les plumes de glace du Pokémon se fêlent à chaque attaque et lui font perdre des PV.
+
+Talent signature et **seul talent** d'**Aéroptéryx Solstice** (Roche/Glace), sans talent caché. C'est un
+talent de contrepartie, comme Défaitiste qu'il remplace : il compense son Attaque et sa Vitesse très élevées.
+Au lieu de s'affaiblir quand il est blessé, il s'use à chaque coup. Arkéapti Solstice garde Défaitiste, qui
+devient Plumes Fêlées à l'évolution.
+
+### Effets
+
+| Quand | Effet |
+|---|---|
+| Après une capacité qui a infligé des dégâts | Il perd 1/8 de ses PV max : il ne tient que 8 attaques réussies. |
+
+Le talent ne renforce pas ses attaques : c'est uniquement un défaut.
+
+### Cas particuliers
+
+- **Une seule perte par capacité**, même si elle frappe plusieurs fois (Stalagtite, Double Baffe…) ou touche
+  plusieurs cibles.
+- **Pas de perte** avec une capacité de statut, ni si la capacité rate, est bloquée (Abri…) ou n'inflige aucun
+  dégât. Si elle met la cible K.O., il perd quand même ses PV.
+- **Avec l'Orbe Vie**, les deux pertes s'additionnent : 1/8 + 1/10 des PV à chaque attaque, pour +30 % de
+  dégâts.
+- **Les soins** (Restes, Atterrissage…) compensent normalement les PV perdus.
+- **Brise Moule** n'ignore pas Plumes Fêlées.
+- **Piqué Glacial raté** : seule la chute (la moitié des PV) s'applique, pas la perte de Plumes Fêlées.
+
+### Messages en combat
+
+- Après chaque attaque : « Les plumes de glace de … se fêlent ! »
 
 ## Ajouter un talent
 

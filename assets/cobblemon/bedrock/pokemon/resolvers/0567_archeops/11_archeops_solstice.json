@@ -1,0 +1,50 @@
+{
+  "species": "cobblemon:archeops",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:archeops_solstice",
+      "model": "cobblemon:archeops_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0567_archeops/archeops_solstice.png",
+      "layers": [
+        {
+          "name": "ice",
+          "texture": "cobblemon:textures/pokemon/0567_archeops/archeops_solstice_ice.png",
+          "emissive": true,
+          "translucent": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0567_archeops/archeops_solstice_shiny.png",
+      "layers": [
+        {
+          "name": "ice",
+          "texture": "cobblemon:textures/pokemon/0567_archeops/archeops_solstice_shiny_ice.png",
+          "emissive": true,
+          "translucent": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0567_archeops/archeops_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}
