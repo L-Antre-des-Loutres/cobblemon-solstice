@@ -1,7 +1,5 @@
 /*
- * Feuille Glacée (Frozen Leaf) : attaque signature de Torterra Solstice.
- * Attention : uniquement des commentaires comme celui-ci, car Cobblemon met le script
- * sur une seule ligne.
+ * Feuille Glacée (Frozen Leaf) : attaque signature de Torterra Solstice. Fiche : docs/attaques.md
  */
 ({
   name: "Frozen Leaf",
