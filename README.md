@@ -1,5 +1,7 @@
 # Cobblemon Solstice
 
+[![Wiki](https://img.shields.io/badge/Wiki-Documentation-blue?style=for-the-badge&logo=github)](https://github.com/matheo-1712/cobblemon-solstice/wiki)
+
 Cobblemon Solstice est un addon open source pour Cobblemon qui ajoute des formes régionales inspirées des solstices.
 
 ## Fonctionnalités
