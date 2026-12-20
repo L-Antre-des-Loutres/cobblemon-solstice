@@ -1,0 +1,28 @@
+{
+  "species": "cobblemon:tirtouga",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:tirtouga_solstice",
+      "model": "cobblemon:tirtouga_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0564_tirtouga/tirtouga_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0564_tirtouga/tirtouga_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

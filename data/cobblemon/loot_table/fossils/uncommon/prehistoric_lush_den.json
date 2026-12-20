@@ -1,0 +1,106 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "cobblemon:damp_rock",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "name": "cobblemon:everstone",
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "name": "cobblemon:peat_block",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:dragon_fang",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:fairy_feather",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:absorb_bulb",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "cobblemon:fossilized_drake",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:old_amber_fossil",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:armor_fossil",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:jaw_fossil",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "cobblemon:vivichoke_seeds",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cobblemon:cover_fossil",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "item.solstice.cover_fossil_solstice"
+              }
+            },
+            {
+              "function": "minecraft:set_lore",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "translate": "item.solstice.cover_fossil_solstice.desc",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{solstice:\"cover_fossil\"}"
+            },
+            {
+              "function": "minecraft:set_custom_model_data",
+              "value": 564001
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:rarity": "rare"
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "cobblemon:fossils/uncommon/prehistoric_lush_den",
+  "type": "minecraft:archaeology"
+}

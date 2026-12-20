@@ -7,6 +7,8 @@
   "solstice.species.primarina-solstice.desc": "TODO : description Pokédex d'Oratoria de Solstice.",
   "solstice.species.archen-solstice.desc": "TODO : description Pokédex d'Arkéapti de Solstice.",
   "solstice.species.archeops-solstice.desc": "TODO : description Pokédex d'Aéroptéryx de Solstice.",
+  "solstice.species.tirtouga-solstice.desc": "Des graines tombées dans les fissures de sa carapace de pierre y germent au printemps. Il passe des heures au soleil pour faire grandir ses jeunes pousses.",
+  "solstice.species.carracosta-solstice.desc": "Le jardin qui pousse sur son dos est si ancien qu'on le prend pour une statue fleurie. Il défend ses fleurs avec une force capable de briser la roche.",
   "cobblemon.ability.polarnight": "Nuit Polaire",
   "cobblemon.ability.polarnight.desc": "Fait tomber une neige qui dure tant que le Pokémon est au combat. Affaiblit les capacités Feu.",
   "cobblemon.battle.activate.polarnight": "La nuit polaire tombe sur le combat !",
@@ -33,6 +35,10 @@
   "cobblemon.ui.pokedex.info.form.primarina-solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.archen-solstice": "Forme de Solstice",
   "cobblemon.ui.pokedex.info.form.archeops-solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.tirtouga-solstice": "Forme de Solstice",
+  "cobblemon.ui.pokedex.info.form.carracosta-solstice": "Forme de Solstice",
   "item.solstice.plume_fossil_solstice": "Fossile Plume Solstice",
-  "item.solstice.plume_fossil_solstice.desc": "Une plume fossile prise dans une glace qui ne fond jamais."
+  "item.solstice.plume_fossil_solstice.desc": "Une plume fossile prise dans une glace qui ne fond jamais.",
+  "item.solstice.cover_fossil_solstice": "Fossile Armure Solstice",
+  "item.solstice.cover_fossil_solstice.desc": "Une carapace fossile où des graines ont pris racine dans la pierre."
 }

@@ -1,0 +1,11 @@
+{
+  "fossils": [
+    {
+      "items": "cobblemon:cover_fossil",
+      "components": {
+        "minecraft:lore": []
+      }
+    }
+  ],
+  "result": "tirtouga"
+}

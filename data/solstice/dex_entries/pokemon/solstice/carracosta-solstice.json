@@ -1,0 +1,15 @@
+{
+  "id": "solstice:carracosta-solstice",
+  "speciesId": "cobblemon:carracosta",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

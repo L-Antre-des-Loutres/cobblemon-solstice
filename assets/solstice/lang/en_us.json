@@ -7,6 +7,8 @@
   "solstice.species.primarina-solstice.desc": "TODO: Solstice Primarina Pokédex entry.",
   "solstice.species.archen-solstice.desc": "TODO: Solstice Archen Pokédex entry.",
   "solstice.species.archeops-solstice.desc": "TODO: Solstice Archeops Pokédex entry.",
+  "solstice.species.tirtouga-solstice.desc": "Seeds that fall into the cracks of its stone shell sprout in spring. It basks in the sun for hours to help its young shoots grow.",
+  "solstice.species.carracosta-solstice.desc": "The garden growing on its back is so old that people mistake it for a flowering statue. It guards its flowers with enough strength to shatter rock.",
   "cobblemon.ability.polarnight": "Polar Night",
   "cobblemon.ability.polarnight.desc": "Brings snow that lasts as long as the Pokémon is in battle. Weakens Fire-type moves.",
   "cobblemon.battle.activate.polarnight": "Polar night falls over the battle!",
@@ -33,6 +35,10 @@
   "cobblemon.ui.pokedex.info.form.primarina-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.archen-solstice": "Solstice Form",
   "cobblemon.ui.pokedex.info.form.archeops-solstice": "Solstice Form",
+  "cobblemon.ui.pokedex.info.form.tirtouga-solstice": "Solstice Form",
+  "cobblemon.ui.pokedex.info.form.carracosta-solstice": "Solstice Form",
   "item.solstice.plume_fossil_solstice": "Solstice Plume Fossil",
-  "item.solstice.plume_fossil_solstice.desc": "A fossil feather locked in ice that never melts."
+  "item.solstice.plume_fossil_solstice.desc": "A fossil feather locked in ice that never melts.",
+  "item.solstice.cover_fossil_solstice": "Solstice Cover Fossil",
+  "item.solstice.cover_fossil_solstice.desc": "A fossil shell where seeds have taken root in the stone."
 }
