@@ -8,6 +8,7 @@ Cobblemon Solstice is an open source addon for Cobblemon that adds regional form
 
 - **Solstice Forms**: Pokémon with their own models, types, stats and moves
 - **Signatures**: a brand-new ability and move for the final stage of each family
+- **New fossils**: original fossils to discover and revive
 - **Natural spawns**: the forms can be found in the biomes of their season
 - **Pokédex**: a Solstice region groups all the forms together
 
@@ -18,12 +19,12 @@ Cobblemon Solstice is an open source addon for Cobblemon that adds regional form
 
 ## Installation
 
-Copy the addon, as a folder or a `.zip`, **to both places**:
+You can install the addon in either of these ways:
 
-- `saves/<world>/datapacks/` (`world/datapacks/` on a server)
-- `resourcepacks/`, then enable it in the game options
+- **With Fabric or NeoForge**: put `cobblemon-solstice-<version>.jar` in `mods/`, alongside Cobblemon and Fabric API (for Fabric). The pack loads automatically.
+- **Without a mod loader**: copy `cobblemon-solstice-<version>.zip` into `saves/<world>/datapacks/` (`world/datapacks/` on a server) and `resourcepacks/`, then enable it in the game options.
 
-Then restart the world: `/reload` is not enough.
+For the datapack installation, restart the world: `/reload` is not enough.
 
 ## Documentation
 

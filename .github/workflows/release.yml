@@ -1,5 +1,7 @@
-# Builds the pack zip once, then publishes it to Modrinth and CurseForge and attaches it to the
-# GitHub release.
+# Builds the release files once, then publishes them to Modrinth and CurseForge and attaches them
+# to the GitHub release. Two files, with the same pack inside:
+# - cobblemon-solstice-<version>.zip, the datapack (which is also the resource pack);
+# - cobblemon-solstice-<version>.jar, the same pack as a mod with no code, for Fabric and NeoForge.
 #
 # Triggered by publishing a release on GitHub: its tag names the version, its body becomes the
 # changelog, and the pre-release checkbox picks between a release and a beta (alpha if the tag
@@ -7,14 +9,14 @@
 #
 # It can also be run by hand (Actions > release > Run workflow) for a release that already
 # exists, to publish it again to one platform after a failure. The pack is built from the tag,
-# but with this workflow as it is on the branch it is run from, so a fix to the workflow applies
-# without moving the tag.
+# but with the scripts and .github/publish.properties as they are on the branch it is run from,
+# so a fix to the publishing applies without moving the tag.
 #
 # On Modrinth, MODRINTH.md is pushed over the project description and the gallery is kept in
 # step with the Pokémon pictures of the wiki (media/wiki/pokemon). CurseForge's API takes files
 # only, so neither goes there.
 #
-# Project IDs, Minecraft versions and dependencies live in .github/publish.properties.
+# Project IDs, Minecraft versions, loaders and dependencies live in .github/publish.properties.
 # Secrets: MODRINTH_TOKEN (scopes: create versions, write projects) and CURSEFORGE_TOKEN.
 
 name: release
@@ -48,7 +50,7 @@ jobs:
         with:
           ref: refs/tags/${{ env.TAG }}
 
-      # The pack comes from the tag; the scripts that build and publish it come from here.
+      # The pack comes from the tag; the scripts and settings that publish it come from here.
       - name: checkout the release scripts
         uses: actions/checkout@v6
         with:
@@ -67,8 +69,8 @@ jobs:
           set -euo pipefail
           version="${TAG#v}"
 
-          # The zip name and the version number on both sites come from this string, so a tag
-          # like "latest" has to stop here rather than ship a file named after it.
+          # The file names and the version number on both sites come from this string, so a tag
+          # like "latest" has to stop here rather than ship files named after it.
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$ ]]; then
             echo "::error::tag $TAG does not carry a version number (expected something like v1.2.3)"
             exit 1
@@ -95,30 +97,29 @@ jobs:
           mkdir -p build/release
           printf '%s' "${body:-See $url}" > build/release/CHANGELOG.md
 
-          prop() { sed -n "s/^$1=//p" .github/publish.properties | tr -d '\r' | sed 's/[[:space:]]*$//'; }
+          prop() { sed -n "s/^$1=//p" workflow/.github/publish.properties | tr -d '\r' | sed 's/[[:space:]]*$//'; }
 
           {
             echo "version=$version"
             echo "type=$type"
-            echo "modrinth_id=$(prop modrinth_id)"
-            echo "curseforge_id=$(prop curseforge_id)"
-            echo "minecraft_versions=$(prop minecraft_versions)"
-            echo "modrinth_loaders=$(prop modrinth_loaders)"
-            echo "modrinth_dependencies=$(prop modrinth_dependencies)"
-            echo "curseforge_dependencies=$(prop curseforge_dependencies)"
+            for key in modrinth_id curseforge_id minecraft_versions \
+                       modrinth_pack_loaders modrinth_mod_loaders curseforge_mod_loaders \
+                       modrinth_dependencies curseforge_dependencies; do
+              echo "$key=$(prop "$key")"
+            done
           } >> "$GITHUB_OUTPUT"
           echo "Releasing $version as $type"
 
-      - name: build and verify the zip
+      # The script packs the folder it sits in, so it goes next to the tag's pack first.
+      - name: build and verify the release files
         env:
           VERSION: ${{ steps.release.outputs.version }}
-        # The script packs the folder it sits in, so it goes next to the tag's pack first.
         run: |
           mkdir -p .github/scripts
           cp workflow/.github/scripts/package.py .github/scripts/
-          python3 .github/scripts/package.py "build/release/cobblemon-solstice-${VERSION}.zip"
+          python3 .github/scripts/package.py "$VERSION" build/release
           cd build/release
-          sha256sum "cobblemon-solstice-${VERSION}.zip" > SHA256SUMS
+          sha256sum "cobblemon-solstice-${VERSION}.zip" "cobblemon-solstice-${VERSION}.jar" > SHA256SUMS
 
       - name: save release files
         uses: actions/upload-artifact@v7
@@ -133,7 +134,9 @@ jobs:
       modrinth_id: ${{ steps.release.outputs.modrinth_id }}
       curseforge_id: ${{ steps.release.outputs.curseforge_id }}
       minecraft_versions: ${{ steps.release.outputs.minecraft_versions }}
-      modrinth_loaders: ${{ steps.release.outputs.modrinth_loaders }}
+      modrinth_pack_loaders: ${{ steps.release.outputs.modrinth_pack_loaders }}
+      modrinth_mod_loaders: ${{ steps.release.outputs.modrinth_mod_loaders }}
+      curseforge_mod_loaders: ${{ steps.release.outputs.curseforge_mod_loaders }}
       modrinth_dependencies: ${{ steps.release.outputs.modrinth_dependencies }}
       curseforge_dependencies: ${{ steps.release.outputs.curseforge_dependencies }}
 
@@ -144,6 +147,10 @@ jobs:
     env:
       VERSION: ${{ needs.build.outputs.version }}
       PROJECT: ${{ needs.build.outputs.modrinth_id }}
+      TYPE: ${{ needs.build.outputs.type }}
+      GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
+      DEPENDENCIES: ${{ needs.build.outputs.modrinth_dependencies }}
+      CHANGELOG_FILE: build/release/CHANGELOG.md
     steps:
       # For MODRINTH.md and the wiki pictures, as they are at the tag.
       - uses: actions/checkout@v6
@@ -171,72 +178,22 @@ jobs:
           test -n "$MODRINTH_TOKEN" || { echo '::error::MODRINTH_TOKEN is empty'; exit 1; }
           test -n "$PROJECT" || { echo '::error::modrinth_id is missing from .github/publish.properties'; exit 1; }
 
-      - name: publish to modrinth
+      - name: publish the datapack to modrinth
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          TYPE: ${{ needs.build.outputs.type }}
-          GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
-          LOADERS: ${{ needs.build.outputs.modrinth_loaders }}
-          DEPENDENCIES: ${{ needs.build.outputs.modrinth_dependencies }}
+          LOADERS: ${{ needs.build.outputs.modrinth_pack_loaders }}
         run: |
-          set -euo pipefail
-          zip="build/release/cobblemon-solstice-${VERSION}.zip"
+          bash workflow/.github/scripts/modrinth_publish.sh \
+            "build/release/cobblemon-solstice-${VERSION}.zip" "$LOADERS" "$VERSION (Datapack)"
 
-          # A run started again (by hand, or a re-run) must not stop on a version already there:
-          # the description and gallery steps after this one still have to run.
-          existing=$(curl -fsS -A "$USER_AGENT" -H "Authorization: $MODRINTH_TOKEN" \
-            "https://api.modrinth.com/v2/project/$PROJECT/version" \
-            | jq -r --arg v "$VERSION" '[.[] | select(.version_number == $v)][0].id // empty')
-          if [ -n "$existing" ]; then
-            echo "::notice::$VERSION is already on Modrinth (version $existing), it is not published again"
-            exit 0
-          fi
-
-          # Modrinth wants project IDs for dependencies, not slugs.
-          deps='[]'
-          for slug in ${DEPENDENCIES//,/ }; do
-            id=$(curl -fsS -A "$USER_AGENT" "https://api.modrinth.com/v2/project/$slug" | jq -r .id)
-            deps=$(jq -c --arg id "$id" '. + [{project_id: $id, dependency_type: "required"}]' <<<"$deps")
-          done
-
-          jq -n \
-            --arg project "$PROJECT" \
-            --arg version "$VERSION" \
-            --arg type "$TYPE" \
-            --rawfile changelog build/release/CHANGELOG.md \
-            --arg games "$GAME_VERSIONS" \
-            --arg loaders "$LOADERS" \
-            --argjson deps "$deps" \
-            '{
-              project_id: $project,
-              name: $version,
-              version_number: $version,
-              version_type: $type,
-              changelog: $changelog,
-              game_versions: ($games | split(",") | map(gsub("^\\s+|\\s+$"; ""))),
-              loaders: ($loaders | split(",") | map(gsub("^\\s+|\\s+$"; ""))),
-              dependencies: $deps,
-              featured: true,
-              status: "listed",
-              file_parts: ["file"],
-              primary_file: "file"
-            }' > modrinth-version.json
-          cat modrinth-version.json
-
-          code=$(curl -sS -o modrinth-response.txt -w '%{http_code}' \
-            -X POST https://api.modrinth.com/v2/version \
-            -H "Authorization: $MODRINTH_TOKEN" \
-            -A "$USER_AGENT" \
-            -F "data=<modrinth-version.json;type=application/json" \
-            -F "file=@$zip;type=application/zip")
-
-          if [ "$code" != "200" ]; then
-            echo "::error::Modrinth refused the version (HTTP $code)"
-            cat modrinth-response.txt
-            exit 1
-          fi
-
-          echo "published https://modrinth.com/project/$PROJECT/version/$(jq -r .id modrinth-response.txt)"
+      - name: publish the mod to modrinth
+        if: needs.build.outputs.modrinth_mod_loaders != ''
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          LOADERS: ${{ needs.build.outputs.modrinth_mod_loaders }}
+        run: |
+          bash workflow/.github/scripts/modrinth_publish.sh \
+            "build/release/cobblemon-solstice-${VERSION}.jar" "$LOADERS" "$VERSION (Fabric/NeoForge)"
 
       - name: update the modrinth description
         env:
@@ -273,7 +230,7 @@ jobs:
           cp workflow/.github/scripts/modrinth_gallery.py .github/scripts/
           python3 .github/scripts/modrinth_gallery.py "$PROJECT"
 
-  # CurseForge has no API for the project description or gallery, so only the file goes out.
+  # CurseForge has no API for the project description or gallery, so only the files go out.
   curseforge:
     needs: build
     if: github.event_name == 'release' || inputs.platforms == 'all' || inputs.platforms == 'curseforge'
@@ -281,8 +238,15 @@ jobs:
     env:
       VERSION: ${{ needs.build.outputs.version }}
       PROJECT: ${{ needs.build.outputs.curseforge_id }}
-      API: https://minecraft.curseforge.com/api
+      TYPE: ${{ needs.build.outputs.type }}
+      GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
+      DEPENDENCIES: ${{ needs.build.outputs.curseforge_dependencies }}
+      CHANGELOG_FILE: build/release/CHANGELOG.md
     steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
+
       - uses: actions/download-artifact@v8
         with:
           name: release-files
@@ -299,94 +263,25 @@ jobs:
           test -n "$CURSEFORGE_TOKEN" || { echo '::error::CURSEFORGE_TOKEN is empty'; exit 1; }
           test -n "$PROJECT" || { echo '::error::curseforge_id is missing from .github/publish.properties'; exit 1; }
 
-      - name: publish to curseforge
+      - name: upload the datapack to curseforge
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          TYPE: ${{ needs.build.outputs.type }}
-          GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
-          DEPENDENCIES: ${{ needs.build.outputs.curseforge_dependencies }}
         run: |
-          set -euo pipefail
-          zip="build/release/cobblemon-solstice-${VERSION}.zip"
+          bash .github/scripts/curseforge_upload.sh \
+            "build/release/cobblemon-solstice-${VERSION}.zip" "$VERSION (Datapack)"
 
-          curl -fsS -H "X-Api-Token: $CURSEFORGE_TOKEN" "$API/game/version-types" > cf-types.json
-          curl -fsS -H "X-Api-Token: $CURSEFORGE_TOKEN" "$API/game/versions" > cf-versions.json
-
-          # CurseForge lists the same Minecraft version several times, once per version type
-          # (mods, plugins, addons...), and a project only takes the IDs of its own type, which
-          # the API does not tell. So every type that knows all the wanted versions is a
-          # candidate, and they are tried in turn until one is accepted. A type that only knows
-          # the minor version ("1.21" for "1.21.1") is a candidate too, after the exact ones.
-          jq -c --arg wanted "$GAME_VERSIONS" --slurpfile types cf-types.json '
-            ($wanted | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != ""))) as $names
-            | ($types[0] | map({key: (.id | tostring), value: .slug}) | from_entries) as $slugs
-            | group_by(.gameVersionTypeID)
-            | map(. as $versions
-                | ($names | map(. as $n | [$versions[] | select(.name == $n) | .id][0])) as $exact
-                | ($names | map(. as $n | ($n | split(".")[0:2] | join(".")) as $minor
-                    | [$versions[] | select(.name == $n or .name == $minor) | .id][0])) as $loose
-                | {
-                    type: $versions[0].gameVersionTypeID,
-                    slug: ($slugs[$versions[0].gameVersionTypeID | tostring] // "unlisted"),
-                    exact: all($exact[]; . != null),
-                    ids: (if all($exact[]; . != null) then $exact else $loose end)
-                  })
-            | map(select(all(.ids[]; . != null)))
-            | sort_by(.exact | not)
-          ' cf-versions.json > cf-candidates.json
-          echo "candidate version types:"
-          jq -c '.[]' cf-candidates.json
-
-          [ "$(jq length cf-candidates.json)" -gt 0 ] || {
-            echo "::error::CurseForge knows no version type with all of: $GAME_VERSIONS"
-            exit 1
-          }
-
-          jq -n \
-            --arg version "$VERSION" \
-            --arg type "$TYPE" \
-            --rawfile changelog build/release/CHANGELOG.md \
-            --arg deps "$DEPENDENCIES" \
-            '{
-              displayName: $version,
-              releaseType: $type,
-              changelog: $changelog,
-              changelogType: "markdown",
-              relations: {
-                projects: ($deps | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != ""))
-                  | map({slug: ., type: "requiredDependency"}))
-              }
-            }' > cf-base.json
-          cat cf-base.json
-
-          while read -r candidate; do
-            slug=$(jq -r .slug <<<"$candidate")
-            jq --argjson ids "$(jq -c .ids <<<"$candidate")" '.gameVersions = $ids' cf-base.json > cf-metadata.json
-
-            code=$(curl -sS -o cf-response.txt -w '%{http_code}' \
-              -X POST "$API/projects/$PROJECT/upload-file" \
-              -H "X-Api-Token: $CURSEFORGE_TOKEN" \
-              -F "metadata=<cf-metadata.json;type=application/json" \
-              -F "file=@$zip;type=application/zip")
-
-            if [ "$code" = "200" ]; then
-              echo "published file $(jq -r .id cf-response.txt) on CurseForge project $PROJECT, with the game versions of type $slug"
-              exit 0
-            fi
-
-            # 1009: these IDs belong to a version type this project does not take. Try the next.
-            if [ "$(jq -r '.errorCode // empty' cf-response.txt 2>/dev/null)" = "1009" ]; then
-              echo "type $slug refused: $(jq -r .errorMessage cf-response.txt)"
-              continue
-            fi
-
-            echo "::error::CurseForge refused the file (HTTP $code)"
-            cat cf-response.txt
-            exit 1
-          done < <(jq -c '.[]' cf-candidates.json)
-
-          echo "::error::CurseForge refused the game versions of every candidate type"
-          exit 1
+      # A CurseForge project has one class (Data Pack, Mod...), and a Data Pack project may well
+      # refuse a mod jar. The datapack is out by then, so a refusal here is reported without
+      # failing the release: empty curseforge_mod_loaders to stop sending the jar.
+      - name: upload the mod to curseforge
+        if: needs.build.outputs.curseforge_mod_loaders != ''
+        continue-on-error: true
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          LOADERS: ${{ needs.build.outputs.curseforge_mod_loaders }}
+        run: |
+          bash .github/scripts/curseforge_upload.sh \
+            "build/release/cobblemon-solstice-${VERSION}.jar" "$VERSION (Fabric/NeoForge)" "$LOADERS"
 
   github-assets:
     needs: build
@@ -404,12 +299,14 @@ jobs:
         working-directory: build/release
         run: sha256sum -c SHA256SUMS
 
-      - name: attach the zip to the github release
+      - name: attach the files to the github release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          zip="build/release/cobblemon-solstice-${VERSION}.zip"
-          [ -f "$zip" ] || { echo "::error::$zip was not built"; exit 1; }
-          gh release upload "$TAG" "$zip" --clobber
+          files=("build/release/cobblemon-solstice-${VERSION}.zip" "build/release/cobblemon-solstice-${VERSION}.jar")
+          for file in "${files[@]}"; do
+            [ -f "$file" ] || { echo "::error::$file was not built"; exit 1; }
+          done
+          gh release upload "$TAG" "${files[@]}" --clobber
