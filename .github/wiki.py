@@ -7,9 +7,12 @@ du wiki ne sont jamais modifiées.
 import json
 import re
 import shutil
+import struct
 import sys
 import unicodedata
 import urllib.request
+import zlib
+from functools import cache
 from pathlib import Path
 
 VERSION_COBBLEMON = "1.8.4"
@@ -60,6 +63,13 @@ BIOMES = {
     "wythers:tropical_beach": "plage tropicale (Wythers)",
     "biomesoplenty:tropics": "tropiques (Biomes O' Plenty)",
 }
+# Sites de fouille de Cobblemon, d'après le nom de leur table de loot (loot_table/fossils/<rareté>/<site>.json).
+SITES = {
+    "prehistoric_frozen_pond": "Étang gelé préhistorique",
+    "prehistoric_frozen_spike": "Pic gelé préhistorique",
+}
+# Les textures d'objets font 16 px : elles sont agrandies sans lissage pour rester nettes sur le wiki.
+AGRANDISSEMENT = 8
 AUTRES_ATTAQUES = {"egg": "Par reproduction", "tm": "Par CT", "tutor": "Par maître des capacités", "legacy": "Héritées"}
 
 
@@ -190,7 +200,15 @@ def biomes(liste):
     return noms
 
 
-def apparitions(p):
+def apparitions(p, txt):
+    """Apparitions sauvages (spawn_pool_world), puis par fossile."""
+    sauvages, fossile = apparitions_sauvages(p), fossiles(p, txt)
+    if not sauvages and not fossile:
+        return ""
+    return "## Apparitions\n\n" + "\n".join(b for b in [sauvages, fossile] if b)
+
+
+def apparitions_sauvages(p):
     lignes = []
     for fichier in sorted((DATA / "spawn_pool_world").rglob("*.json")):
         contenu = lire(fichier)
@@ -217,7 +235,7 @@ def apparitions(p):
                 lignes.append([texte, rarete, niveaux, nombre(s["weight"]), lieux])
     if not lignes:
         return ""
-    return "## Apparitions\n\n" + tableau(["Méthode", "Rareté", "Niveaux", "Poids", "Biomes"], lignes)
+    return tableau(["Méthode", "Rareté", "Niveaux", "Poids", "Biomes"], lignes)
 
 
 def objet(o, txt):
@@ -230,17 +248,131 @@ def objet(o, txt):
     return objet(o["items"], txt)
 
 
+def ressource(identifiant, dossier, extension):
+    """« solstice:item/x » -> assets/solstice/<dossier>/item/x<extension>."""
+    espace, chemin = identifiant.split(":") if ":" in identifiant else ("minecraft", identifiant)
+    return RACINE / "assets" / espace / dossier / (chemin + extension)
+
+
+def texture(item, modele_perso):
+    """La texture d'un objet : celle du modèle choisi par custom_model_data, sinon celle de l'objet."""
+    espace, nom = item.split(":")
+    fichier = ressource(f"{espace}:item/{nom}", "models", ".json")
+    if not fichier.exists():
+        return None
+    modele = lire(fichier)
+    for o in modele.get("overrides", []):
+        if o.get("predicate", {}).get("custom_model_data") == modele_perso:
+            fichier = ressource(o["model"], "models", ".json")
+            modele = lire(fichier) if fichier.exists() else modele
+            break
+    calque = modele.get("textures", {}).get("layer0")
+    image = calque and ressource(calque, "textures", ".png")
+    return image if image and image.exists() else None
+
+
+@cache
+def objets_solstice():
+    """Les objets marqués {solstice: "<variante>"} posés par les tables de loot de l'addon.
+
+    Renvoie {variante: {"item", "texture", "sites": [(site, rareté, chance en %)]}}.
+    """
+    trouves = {}
+    for fichier in sorted(RACINE.glob("data/*/loot_table/**/*.json")):
+        table = lire(fichier)
+        for pool in table.get("pools", []):
+            total = sum(e.get("weight", 1) for e in pool.get("entries", []))
+            for e in pool.get("entries", []):
+                fonctions = {f["function"].split(":")[-1]: f for f in e.get("functions", [])}
+                marque = re.search(r'solstice:\s*"([^"]+)"', fonctions.get("set_custom_data", {}).get("tag", ""))
+                if not marque:
+                    continue
+                modele_perso = fonctions.get("set_custom_model_data", {}).get("value")
+                infos = trouves.setdefault(
+                    marque[1], {"item": e["name"], "texture": texture(e["name"], modele_perso), "sites": []}
+                )
+                rarete = fichier.parent.name if fichier.parent.parent.name == "fossils" else ""
+                chance = 100 * e.get("weight", 1) / total
+                infos["sites"].append((fichier.stem, RARETES.get(rarete, rarete), chance))
+    return trouves
+
+
+def nom_image_objet(variante):
+    return f"objet_{variante}_solstice.png"
+
+
 def fossiles(p, txt):
-    """Les recettes de data/solstice/fossils/ qui ramènent ce Pokémon à la vie."""
-    lignes = []
+    """Les recettes de data/solstice/fossils/ qui ramènent ce Pokémon à la vie, et où trouver leurs fossiles."""
+    blocs = []
     for fichier in sorted((DATA / "fossils").glob("*.json")) if (DATA / "fossils").exists() else []:
         contenu = lire(fichier)
         if contenu["result"].split(" ")[:2] != [p.espece, "solstice"]:
             continue
-        lignes.append(["Machine à fossiles", " + ".join(objet(o, txt) for o in contenu["fossils"])])
-    if not lignes:
-        return ""
-    return "## Obtention\n\n" + tableau(["Méthode", "Objets"], lignes)
+        noms = " + ".join(f"**{objet(o, txt)}**" for o in contenu["fossils"])
+        bloc = f"### Par fossile\n\nRanimé à partir de {noms} dans une **Machine à fossiles**.\n"
+        for o in contenu["fossils"]:
+            variante = o.get("components", {}).get("minecraft:custom_data", {}).get("solstice") if isinstance(o, dict) else None
+            infos = objets_solstice().get(variante)
+            if not infos:
+                continue
+            nom = objet(o, txt)
+            entete = f"\n#### {nom}\n\n"
+            if infos["texture"]:
+                entete += f'<img src="{ADRESSE}/images/{nom_image_objet(variante)}" alt="{nom}" width="64">\n\n'
+            description = txt.get(f"item.solstice.{variante}_solstice.desc")
+            if description:
+                entete += f"> {description}\n\n"
+            lignes = [
+                [SITES.get(site, f"`{site}`"), rarete or "-", f"{nombre(round(chance, 1))} %"]
+                for site, rarete, chance in infos["sites"]
+            ]
+            bloc += entete + "À déterrer au pinceau dans les blocs suspects de ces sites de fouille :\n\n"
+            bloc += tableau(["Site de fouille", "Rareté du site", "Chance par bloc"], lignes)
+        blocs.append(bloc)
+    return "\n".join(blocs)
+
+
+def png_agrandi(source, facteur):
+    """Agrandit un PNG 8 bits par canal, pixel par pixel (sans lissage). None si le format n'est pas géré."""
+    donnees = source.read_bytes()
+    morceaux, i = [], 8
+    while i < len(donnees):
+        taille, sorte = struct.unpack(">I4s", donnees[i:i + 8])
+        morceaux.append((sorte, donnees[i + 8:i + 8 + taille]))
+        i += 12 + taille
+    largeur, hauteur, profondeur, couleur, _, _, entrelace = struct.unpack(">IIBBBBB", morceaux[0][1])
+    canaux = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(couleur)
+    if profondeur != 8 or entrelace or not canaux:
+        return None
+    brut = zlib.decompress(b"".join(d for s, d in morceaux if s == b"IDAT"))
+    ligne, precedente, lignes = largeur * canaux, bytearray(largeur * canaux), []
+    for y in range(hauteur):
+        filtre, l = brut[y * (ligne + 1)], bytearray(brut[y * (ligne + 1) + 1:(y + 1) * (ligne + 1)])
+        for x in range(ligne):
+            a = l[x - canaux] if x >= canaux else 0
+            b, c = precedente[x], precedente[x - canaux] if x >= canaux else 0
+            if filtre == 1:
+                l[x] = (l[x] + a) & 255
+            elif filtre == 2:
+                l[x] = (l[x] + b) & 255
+            elif filtre == 3:
+                l[x] = (l[x] + (a + b) // 2) & 255
+            elif filtre == 4:
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                l[x] = (l[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        lignes.append(l)
+        precedente = l
+    sortie = bytearray()
+    for l in lignes:
+        large = b"".join(bytes(l[x:x + canaux]) * facteur for x in range(0, ligne, canaux))
+        sortie += (b"\x00" + large) * facteur
+    entete = struct.pack(">IIBBBBB", largeur * facteur, hauteur * facteur, 8, couleur, 0, 0, 0)
+    gardes = [(b"IHDR", entete)] + [(s, d) for s, d in morceaux if s in (b"PLTE", b"tRNS")]
+    gardes += [(b"IDAT", zlib.compress(bytes(sortie), 9)), (b"IEND", b"")]
+    png = b"\x89PNG\r\n\x1a\n"
+    for sorte, d in gardes:
+        png += struct.pack(">I", len(d)) + sorte + d + struct.pack(">I", zlib.crc32(sorte + d))
+    return png
 
 
 def attaques(p, tous, txt):
@@ -273,8 +405,7 @@ def page_pokemon(p, tous, txt):
         images(p),
         fiche(p, tous, txt),
         stats(p),
-        apparitions(p),
-        fossiles(p, txt),
+        apparitions(p, txt),
         attaques(p, tous, txt),
     ]
     return "\n".join(b for b in blocs if b)
@@ -370,10 +501,14 @@ def main(wiki):
 
     dossier = wiki / "images"
     shutil.rmtree(dossier, ignore_errors=True)
-    if captures := sorted(IMAGES.glob("*.png")):
-        dossier.mkdir()
-        for image in captures:
-            shutil.copy(image, dossier)
+    dossier.mkdir()
+    for image in sorted(IMAGES.glob("*.png")):
+        shutil.copy(image, dossier)
+    for variante, infos in objets_solstice().items():
+        if infos["texture"]:
+            agrandie = png_agrandi(infos["texture"], AGRANDISSEMENT)
+            cible = dossier / nom_image_objet(variante)
+            cible.write_bytes(agrandie) if agrandie else shutil.copy(infos["texture"], cible)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,9 @@ on:
     paths:
       - "data/solstice/**"
       - "assets/solstice/lang/**"
+      - "data/*/loot_table/**"
+      - "assets/*/models/item/**"
+      - "assets/*/textures/item/**"
       - "docs/**"
       - "media/wiki/**"
       - ".github/wiki.py"
