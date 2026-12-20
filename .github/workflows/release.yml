@@ -270,12 +270,9 @@ jobs:
           bash .github/scripts/curseforge_upload.sh \
             "build/release/cobblemon-solstice-${VERSION}.zip" "$VERSION (Datapack)"
 
-      # A CurseForge project has one class (Data Pack, Mod...), and a Data Pack project may well
-      # refuse a mod jar. The datapack is out by then, so a refusal here is reported without
-      # failing the release: empty curseforge_mod_loaders to stop sending the jar.
+      # Only enable this after configuring a separate CurseForge project ID for the mod.
       - name: upload the mod to curseforge
         if: needs.build.outputs.curseforge_mod_loaders != ''
-        continue-on-error: true
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           LOADERS: ${{ needs.build.outputs.curseforge_mod_loaders }}

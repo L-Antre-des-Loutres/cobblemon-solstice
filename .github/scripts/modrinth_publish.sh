@@ -68,6 +68,14 @@ code=$(curl -sS -o modrinth-response.txt -w '%{http_code}' \
   -F "file=@$file;type=$mime")
 
 if [ "$code" != "200" ]; then
+  if jq -e '
+    .error == "invalid_input" and
+    (.description | contains("project cannot have required validation nags while in review"))
+  ' modrinth-response.txt > /dev/null 2>&1; then
+    echo "::warning::$name was not published: Modrinth is reviewing the project and blocks versions while required validation items remain. Re-run this workflow after the review is complete."
+    exit 0
+  fi
+
   echo "::error::Modrinth refused $name (HTTP $code)"
   cat modrinth-response.txt
   exit 1
