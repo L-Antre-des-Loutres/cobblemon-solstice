@@ -1,6 +1,6 @@
 # Cobblemon Solstice
 
-[![Wiki](https://img.shields.io/badge/Wiki-Documentation-blue?style=for-the-badge&logo=github)](https://github.com/matheo-1712/cobblemon-solstice/wiki)
+[![Wiki](https://img.shields.io/badge/Wiki-Documentation-blue?style=for-the-badge&logo=github)](https://github.com/matheo-1712/cobblemon-solstice/wiki/English-Wiki)
 
 Cobblemon Solstice is an open source addon for Cobblemon that adds regional forms inspired by the solstices.
 
@@ -28,7 +28,7 @@ For the datapack installation, restart the world: `/reload` is not enough.
 
 ## Documentation
 
-All the details are on the [wiki](https://github.com/matheo-1712/cobblemon-solstice/wiki).
+All the details are on the [wiki](https://github.com/matheo-1712/cobblemon-solstice/wiki/English-Wiki).
 
 ## License
 

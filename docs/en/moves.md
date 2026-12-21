@@ -1,0 +1,70 @@
+# Cobblemon Solstice moves
+
+<!-- English version of docs/attaques.md, published on the wiki: keep both in step. -->
+
+| Move | Identifier | Pokémon |
+|---|---|---|
+| [Frozen Leaf](#frozen-leaf) | `frozenleaf` | Solstice Torterra (evolution or Lv. 32) |
+| [Coral Cascade](#coral-cascade) | `coralcascade` | Solstice Primarina (evolution or Lv. 34) |
+| [Glacial Dive](#glacial-dive) | `glacialdive` | Solstice Archeops (evolution or Lv. 37) |
+
+## Frozen Leaf
+
+> The user hurls ice-covered leaves at the target. This may also leave the target frozen.
+
+| | |
+|---|---|
+| Type | Grass |
+| Category | Physical, no contact |
+| Power / Accuracy / PP | 90 / 100% / 10 |
+| Effect | 20% chance to freeze the target |
+
+It only hits as a Grass-type move: Torterra's Ice-type moves keep their role. As always, Ice types cannot
+be frozen.
+
+**Animation**: the leaves of Razor Leaf, then the frost of Ice Beam on the target. To give a model its own
+animation, add `frozenleaf` to the `animations` of its poser.
+
+## Coral Cascade
+
+> The user crashes a wave full of coral shards down on the target. The shards stay scattered around the opposing team as spikes.
+
+| | |
+|---|---|
+| Type | Water |
+| Category | Special, no contact |
+| Power / Accuracy / PP | 80 / 100% / 15 |
+| Effect | Sets a layer of Spikes on the opposing side with each successful hit (3 at most) |
+
+It works like Ceaseless Edge, but as a special move. Spikes hit every Pokémon that enters on the opposing
+side: 1/8 of its max HP with one layer, 1/6 with two, 1/4 with three. Flying types, Pokémon with Levitate
+and holders of Heavy-Duty Boots are not affected. Rapid Spin and Defog remove them.
+
+- The Spikes are only set if the move hits, and only if Primarina is still standing afterwards.
+- Against a Substitute, the Spikes are still set.
+- **Sheer Force** powers up the move but prevents the Spikes, as with Ceaseless Edge.
+
+Under Primarina's Summer Sun, it keeps its normal power instead of losing 50%.
+
+**Animation**: the jet of Hydro Pump, then the rock shards of Rock Slide on the target. To give a model its
+own animation, add `coralcascade` to the `animations` of its poser.
+
+## Glacial Dive
+
+> The user dives at the target from the sky, wrapped in ice. If it misses, the user crashes and is badly hurt.
+
+| | |
+|---|---|
+| Type | Ice |
+| Category | Physical, makes contact |
+| Power / Accuracy / PP | 100 / 95% / 10 |
+| Effect | If it fails, the user loses half of its max HP |
+
+It works like High Jump Kick: the crash happens if the move misses, if the target protects itself (Protect…)
+or if the move has no effect on it. Magic Guard prevents it. Under Gravity, the move cannot be used.
+
+With [Cracked Plumes](abilities.md#cracked-plumes), each successful hit also costs 1/8 of its HP, and a
+failure costs half.
+
+**Animation**: the motion of Aerial Ace, then the impact of Ice Punch and the frost of Ice Beam on the
+target. To give a model its own animation, add `glacialdive` to the `animations` of its poser.

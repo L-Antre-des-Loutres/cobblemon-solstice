@@ -142,4 +142,5 @@ Le talent ne renforce pas ses attaques : c'est uniquement un défaut.
    Les deux messages de combat ne servent que si le script les déclenche, avec
    `this.add("-activate", …)` ou `this.add("cant", …)`.
 4. **Recharger** : quitter et relancer le monde, `/reload` ne suffit pas.
-5. **Cette page** : ajouter le talent au tableau du haut, avec sa section.
+5. **Cette page** : ajouter le talent au tableau du haut, avec sa section, puis la traduire dans
+   `docs/en/abilities.md` pour le wiki anglais.
