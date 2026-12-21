@@ -1,0 +1,121 @@
+# Cobblemon Solstice abilities
+
+<!-- English version of docs/talents.md, published on the wiki: keep both in step. -->
+
+| Ability | Identifier | Pokémon |
+|---|---|---|
+| [Polar Night](#polar-night) | `polarnight` | Solstice Torterra |
+| [Summer Sun](#summer-sun) | `summersun` | Solstice Primarina |
+| [Cracked Plumes](#cracked-plumes) | `crackedplumes` | Solstice Archeops |
+
+## Polar Night
+
+> Brings snow that lasts as long as the Pokémon is in battle. Weakens Fire-type moves.
+
+Signature ability of **Solstice Torterra** (Grass/Ice), in place of Overgrow. Solstice Turtwig and Grotle
+keep Overgrow, which becomes Polar Night when they evolve into Torterra. The Hidden Ability is still
+Shell Armor.
+
+### Effects
+
+| When | Effect |
+|---|---|
+| On entering battle | Snow starts falling and replaces sun, rain or a sandstorm. |
+| While it is on the field | The snow never stops, and no ordinary weather can replace it. |
+| While it is snowing | Fire-type moves used by **any** Pokémon lose 50% of their power. Without snow, Fire goes back to its normal power. |
+| When it switches out or faints | Everything stops, including the snow. |
+
+The snow also gives its usual bonus: +50% Defense for Ice types, and therefore for Torterra.
+
+### Special cases
+
+- **Extreme weather** (Desolate Land, Primordial Sea, Delta Stream): it replaces the snow, and Fire is no
+  longer weakened. When it ends, the sky stays clear: the snow, and the weakening of Fire, only come back
+  the next time a Pokémon with Polar Night enters battle.
+- **Cloud Nine and Air Lock**: they cancel the Defense bonus from the snow, but Fire is still weakened.
+- **Two Polar Nights in play**: Fire stays at 50%, and the snow keeps falling if only one of them leaves.
+- **Mold Breaker** does not ignore Polar Night.
+- **Against [Summer Sun](#summer-sun)**: the last ability to activate sets its weather. If both Pokémon
+  enter together, that is the slower one's. When the sun replaces the snow, Fire is no longer weakened by
+  Polar Night.
+- **Icy Rock** does nothing with this ability, since the snow is already permanent.
+
+### Battle messages
+
+- On entering battle: "Polar night falls over the battle!"
+
+## Summer Sun
+
+> Brings harsh sunlight that lasts as long as the Pokémon is in battle. The sunlight gradually heals it and
+> doesn't weaken its Water-type moves. Weakens Grass-type moves.
+
+Signature ability of **Solstice Primarina** (Water/Rock), in place of Torrent. It is the summer counterpart
+of Polar Night, and it covers Solstice Primarina's double weakness to Grass. Solstice Popplio and Brionne
+keep Torrent, which becomes Summer Sun when they evolve into Primarina. The Hidden Ability is Solid Rock
+for the whole family.
+
+### Effects
+
+| When | Effect |
+|---|---|
+| On entering battle | The sun comes out and replaces rain, snow or a sandstorm. |
+| While it is on the field | The sunlight never stops, and no ordinary weather can replace it. |
+| While the sun is shining | Grass-type moves used by **any** Pokémon lose 50% of their power. Without sun, Grass goes back to its normal power. |
+| While the sun is shining | The **holder's** Water-type moves keep their normal power instead of losing 50%. |
+| At the end of each turn in the sun | The **holder** recovers 1/16 of its max HP, like Rain Dish in the rain. Its corals live on light. |
+| When it switches out or faints | Everything stops, including the sunlight. |
+
+The sun keeps its usual effects for everyone: +50% to Fire-type moves, no freezing, Solar Beam without
+charging. Solar Beam is still fast, then, but it also loses 50%.
+
+### Special cases
+
+- **Against [Polar Night](#polar-night)**: the last ability to activate sets its weather. If both Pokémon
+  enter together, that is the slower one's. When its holder leaves, the other one's weather does not come
+  back. In the snow, Grass is no longer weakened by Summer Sun.
+- **Extreme weather**: it replaces the sun, which only comes back the next time the holder enters battle.
+  Desolate Land is a sun too: Grass is still weakened and the healing goes on. Under Primordial Sea or Delta
+  Stream, then under a clear sky, Grass gets its power back and the holder is no longer healed.
+- **Cloud Nine and Air Lock**: they cancel the effects of the sun, including the healing. Water-type moves
+  stay normal and Grass is still weakened, because the sun keeps shining.
+- **Utility Umbrella**: its holder is not healed.
+- **Two Summer Suns in play**: Grass stays at 50%, and the sun keeps shining if only one of them leaves.
+- **Mold Breaker** does not ignore Summer Sun.
+- **Hydro Steam** is already boosted by the sun: the ability adds nothing to it.
+- **Heat Rock** does nothing with this ability, since the sun is already permanent.
+
+### Battle messages
+
+- On entering battle: "The summer sun blazes over the battle!"
+
+## Cracked Plumes
+
+> The Pokémon's icy plumes crack with each attack, costing it HP.
+
+Signature ability and **only ability** of **Solstice Archeops** (Rock/Ice), which has no Hidden Ability. It is
+a drawback, like the Defeatist it replaces: it makes up for its very high Attack and Speed. Instead of
+getting weaker when hurt, Archeops wears itself out with every hit. Solstice Archen keeps Defeatist, which
+becomes Cracked Plumes when it evolves.
+
+### Effects
+
+| When | Effect |
+|---|---|
+| After a move that dealt damage | It loses 1/8 of its max HP: it only lasts for 8 successful attacks. |
+
+The ability does not power up its moves: it is purely a drawback.
+
+### Special cases
+
+- **Only one loss per move**, even if the move hits several times (Icicle Spear, Dual Chop…) or hits several
+  targets.
+- **No loss** with a status move, or if the move misses, is blocked (Protect…) or deals no damage. If it
+  knocks the target out, Archeops still loses its HP.
+- **With Life Orb**, both losses add up: 1/8 + 1/10 of its HP with each attack, for +30% damage.
+- **Healing** (Leftovers, Roost…) makes up for the lost HP as usual.
+- **Mold Breaker** does not ignore Cracked Plumes.
+- **A failed Glacial Dive**: only the crash (half its HP) applies, not the Cracked Plumes loss.
+
+### Battle messages
+
+- After each attack: "…'s icy plumes cracked!"

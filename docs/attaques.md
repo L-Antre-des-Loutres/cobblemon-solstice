@@ -77,3 +77,5 @@ donner à un modèle sa propre animation, ajouter `glacialdive` dans les `animat
    évoluant, la mettre aussi dans `learnableMoves` de l'évolution, chez la pré-évolution.
 4. **L'animation** (facultatif) : `data/cobblemon/action_effects/moves/<identifiant>.json`. Le dossier
    `cobblemon` est obligatoire ici. Sans ce fichier, Cobblemon joue une animation générique.
+5. **Cette page** : ajouter l'attaque au tableau du haut, avec sa section, puis la traduire dans
+   `docs/en/moves.md` pour le wiki anglais.

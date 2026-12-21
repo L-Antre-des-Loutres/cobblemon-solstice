@@ -1,0 +1,309 @@
+# Builds the release files once, then publishes them to Modrinth and CurseForge and attaches them
+# to the GitHub release. Two files, with the same pack inside:
+# - cobblemon-solstice-<version>.zip, the datapack (which is also the resource pack);
+# - cobblemon-solstice-<version>.jar, the same pack as a mod with no code, for Fabric and NeoForge.
+#
+# Triggered by publishing a release on GitHub: its tag names the version, its body becomes the
+# changelog, and the pre-release checkbox picks between a release and a beta (alpha if the tag
+# says so).
+#
+# It can also be run by hand (Actions > release > Run workflow) for a release that already
+# exists, to publish it again to one platform after a failure. The pack is built from the tag,
+# but with the scripts and .github/publish.properties as they are on the branch it is run from,
+# so a fix to the publishing applies without moving the tag.
+#
+# On Modrinth, MODRINTH.md is pushed over the project description and the gallery is kept in
+# step with the Pokémon pictures of the wiki (media/wiki/pokemon). CurseForge's API takes files
+# only, so neither goes there.
+#
+# Project IDs, Minecraft versions, loaders and dependencies live in .github/publish.properties.
+# Secrets: MODRINTH_TOKEN (scopes: create versions, write projects) and CURSEFORGE_TOKEN.
+
+name: release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the GitHub release to publish (e.g. v1.2.3)
+        required: true
+      platforms:
+        description: Where to publish it
+        type: choice
+        options: [all, modrinth, curseforge, github]
+        default: all
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  USER_AGENT: matheo-1712/cobblemon-solstice (release workflow)
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout the tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      # The pack comes from the tag; the scripts and settings that publish it come from here.
+      - name: checkout the release scripts
+        uses: actions/checkout@v6
+        with:
+          path: workflow
+          sparse-checkout: .github
+
+      - name: resolve the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_PRERELEASE: ${{ github.event.release.prerelease }}
+          EVENT_BODY: ${{ github.event.release.body }}
+          EVENT_URL: ${{ github.event.release.html_url }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+
+          # The file names and the version number on both sites come from this string, so a tag
+          # like "latest" has to stop here rather than ship files named after it.
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$ ]]; then
+            echo "::error::tag $TAG does not carry a version number (expected something like v1.2.3)"
+            exit 1
+          fi
+
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            prerelease="$EVENT_PRERELEASE" url="$EVENT_URL" body="$EVENT_BODY"
+          else
+            gh release view "$TAG" --json isPrerelease,url,body > release.json
+            prerelease=$(jq -r .isPrerelease release.json)
+            url=$(jq -r .url release.json)
+            body=$(jq -r .body release.json)
+          fi
+
+          if [ "$prerelease" = "true" ]; then
+            case "$version" in
+              *alpha*) type=alpha ;;
+              *) type=beta ;;
+            esac
+          else
+            type=release
+          fi
+
+          mkdir -p build/release
+          printf '%s' "${body:-See $url}" > build/release/CHANGELOG.md
+
+          prop() { sed -n "s/^$1=//p" workflow/.github/publish.properties | tr -d '\r' | sed 's/[[:space:]]*$//'; }
+
+          {
+            echo "version=$version"
+            echo "type=$type"
+            for key in modrinth_id curseforge_id minecraft_versions \
+                       modrinth_pack_loaders modrinth_mod_loaders curseforge_mod_loaders \
+                       modrinth_dependencies curseforge_dependencies; do
+              echo "$key=$(prop "$key")"
+            done
+          } >> "$GITHUB_OUTPUT"
+          echo "Releasing $version as $type"
+
+      # The script packs the folder it sits in, so it goes next to the tag's pack first.
+      - name: build and verify the release files
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          mkdir -p .github/scripts
+          cp workflow/.github/scripts/package.py .github/scripts/
+          python3 .github/scripts/package.py "$VERSION" build/release
+          cd build/release
+          sha256sum "cobblemon-solstice-${VERSION}.zip" "cobblemon-solstice-${VERSION}.jar" > SHA256SUMS
+
+      - name: save release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: build/release/
+          if-no-files-found: error
+
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      type: ${{ steps.release.outputs.type }}
+      modrinth_id: ${{ steps.release.outputs.modrinth_id }}
+      curseforge_id: ${{ steps.release.outputs.curseforge_id }}
+      minecraft_versions: ${{ steps.release.outputs.minecraft_versions }}
+      modrinth_pack_loaders: ${{ steps.release.outputs.modrinth_pack_loaders }}
+      modrinth_mod_loaders: ${{ steps.release.outputs.modrinth_mod_loaders }}
+      curseforge_mod_loaders: ${{ steps.release.outputs.curseforge_mod_loaders }}
+      modrinth_dependencies: ${{ steps.release.outputs.modrinth_dependencies }}
+      curseforge_dependencies: ${{ steps.release.outputs.curseforge_dependencies }}
+
+  modrinth:
+    needs: build
+    if: github.event_name == 'release' || inputs.platforms == 'all' || inputs.platforms == 'modrinth'
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      PROJECT: ${{ needs.build.outputs.modrinth_id }}
+      TYPE: ${{ needs.build.outputs.type }}
+      GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
+      DEPENDENCIES: ${{ needs.build.outputs.modrinth_dependencies }}
+      CHANGELOG_FILE: build/release/CHANGELOG.md
+    steps:
+      # For MODRINTH.md and the wiki pictures, as they are at the tag.
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - uses: actions/checkout@v6
+        with:
+          path: workflow
+          sparse-checkout: .github
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: build/release
+
+      - name: verify release files
+        working-directory: build/release
+        run: sha256sum -c SHA256SUMS
+
+      - name: check Modrinth settings
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          test -n "$MODRINTH_TOKEN" || { echo '::error::MODRINTH_TOKEN is empty'; exit 1; }
+          test -n "$PROJECT" || { echo '::error::modrinth_id is missing from .github/publish.properties'; exit 1; }
+
+      - name: publish the datapack to modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          LOADERS: ${{ needs.build.outputs.modrinth_pack_loaders }}
+        run: |
+          bash workflow/.github/scripts/modrinth_publish.sh \
+            "build/release/cobblemon-solstice-${VERSION}.zip" "$LOADERS" "$VERSION (Datapack)"
+
+      - name: publish the mod to modrinth
+        if: needs.build.outputs.modrinth_mod_loaders != ''
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          LOADERS: ${{ needs.build.outputs.modrinth_mod_loaders }}
+        run: |
+          bash workflow/.github/scripts/modrinth_publish.sh \
+            "build/release/cobblemon-solstice-${VERSION}.jar" "$LOADERS" "$VERSION (Fabric/NeoForge)"
+
+      - name: update the modrinth description
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          if [ ! -f MODRINTH.md ]; then
+            echo "::notice::no MODRINTH.md, the project description is left as it is"
+            exit 0
+          fi
+
+          jq -Rs '{body: .}' MODRINTH.md > modrinth-body.json
+
+          code=$(curl -sS -o modrinth-response.txt -w '%{http_code}' \
+            -X PATCH "https://api.modrinth.com/v2/project/$PROJECT" \
+            -H "Authorization: $MODRINTH_TOKEN" \
+            -H 'Content-Type: application/json' \
+            -A "$USER_AGENT" \
+            --data @modrinth-body.json)
+
+          if [ "$code" != "204" ]; then
+            echo "::error::Modrinth refused the description update (HTTP $code)"
+            cat modrinth-response.txt
+            exit 1
+          fi
+
+          echo "description updated from MODRINTH.md"
+
+      # The script reads the folder it sits in, so it goes next to the tag's pictures and data.
+      - name: update the modrinth gallery
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          mkdir -p .github/scripts
+          cp workflow/.github/scripts/modrinth_gallery.py .github/scripts/
+          python3 .github/scripts/modrinth_gallery.py "$PROJECT"
+
+  # CurseForge has no API for the project description or gallery, so only the files go out.
+  curseforge:
+    needs: build
+    if: github.event_name == 'release' || inputs.platforms == 'all' || inputs.platforms == 'curseforge'
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      PROJECT: ${{ needs.build.outputs.curseforge_id }}
+      TYPE: ${{ needs.build.outputs.type }}
+      GAME_VERSIONS: ${{ needs.build.outputs.minecraft_versions }}
+      DEPENDENCIES: ${{ needs.build.outputs.curseforge_dependencies }}
+      CHANGELOG_FILE: build/release/CHANGELOG.md
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: build/release
+
+      - name: verify release files
+        working-directory: build/release
+        run: sha256sum -c SHA256SUMS
+
+      - name: check CurseForge settings
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          test -n "$CURSEFORGE_TOKEN" || { echo '::error::CURSEFORGE_TOKEN is empty'; exit 1; }
+          test -n "$PROJECT" || { echo '::error::curseforge_id is missing from .github/publish.properties'; exit 1; }
+
+      - name: upload the datapack to curseforge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          bash .github/scripts/curseforge_upload.sh \
+            "build/release/cobblemon-solstice-${VERSION}.zip" "$VERSION (Datapack)"
+
+      # Only enable this after configuring a separate CurseForge project ID for the mod.
+      - name: upload the mod to curseforge
+        if: needs.build.outputs.curseforge_mod_loaders != ''
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          LOADERS: ${{ needs.build.outputs.curseforge_mod_loaders }}
+        run: |
+          bash .github/scripts/curseforge_upload.sh \
+            "build/release/cobblemon-solstice-${VERSION}.jar" "$VERSION (Fabric/NeoForge)" "$LOADERS"
+
+  github-assets:
+    needs: build
+    if: github.event_name == 'release' || inputs.platforms == 'all' || inputs.platforms == 'github'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: build/release
+
+      - name: verify release files
+        working-directory: build/release
+        run: sha256sum -c SHA256SUMS
+
+      - name: attach the files to the github release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          files=("build/release/cobblemon-solstice-${VERSION}.zip" "build/release/cobblemon-solstice-${VERSION}.jar")
+          for file in "${files[@]}"; do
+            [ -f "$file" ] || { echo "::error::$file was not built"; exit 1; }
+          done
+          gh release upload "$TAG" "${files[@]}" --clobber
