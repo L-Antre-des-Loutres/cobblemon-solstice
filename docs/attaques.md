@@ -56,7 +56,7 @@ un modèle sa propre animation, ajouter `coralcascade` dans les `animations` de 
 |---|---|
 | Type | Glace |
 | Catégorie | Physique, avec contact |
-| Puissance / Précision / PP | 100 / 95 % / 10 |
+| Puissance / Précision / PP | 100 / 90 % / 10 |
 | Effet | S'il échoue, le lanceur perd la moitié de ses PV max |
 
 Elle fonctionne comme Pied Voltige : la chute s'applique si l'attaque rate, si la cible se protège (Abri…) ou
