@@ -1,0 +1,16 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["blazingvise", "hornattack", "tackle", "blunt", "physical"] },
+    { "type": "entity_particles", "effect": "cobblemon:flamecharge_actorcharge", "entityCondition": "q.entity.is_user == true", "locators": ["special", "target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.firepunch.actor');"] },
+    { "type": "pause", "pause": 0.7 },
+    { "type": "entity_particles", "effect": "cobblemon:flamecharge_target", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.firepunch.target');"] },
+    { "type": "pause", "pause": 0.1 },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "entity_particles", "effect": "cobblemon:firespin_target", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["root"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.firespin.target');"] },
+    { "type": "pause", "pause": 1.4 }
+  ]
+}

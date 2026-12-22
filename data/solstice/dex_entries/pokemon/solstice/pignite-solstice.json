@@ -1,0 +1,15 @@
+{
+  "id": "solstice:pignite-solstice",
+  "speciesId": "cobblemon:pignite",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

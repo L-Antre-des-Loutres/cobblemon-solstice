@@ -8,6 +8,7 @@
 | [Coral Cascade](#coral-cascade) | `coralcascade` | Solstice Primarina (evolution or Lv. 34) |
 | [Glacial Dive](#glacial-dive) | `glacialdive` | Solstice Archeops (evolution or Lv. 37) |
 | [Summer Bloom](#summer-bloom) | `summerbloom` | Solstice Carracosta (evolution or Lv. 37) |
+| [Blazing Vise](#blazing-vise) | `blazingvise` | Solstice Emboar (evolution or Lv. 37) |
 
 ## Frozen Leaf
 
@@ -97,3 +98,26 @@ longer switch out, and Roar or Whirlwind can no longer force it out.
 **Animation**: the user leaps and crashes to the ground, like Body Slam. The shock shakes the target in a burst of
 leaves, then sprouts grow around the user. To give a model its own
 animation, add `summerbloom` to the `animations` of its poser.
+
+## Blazing Vise
+
+> The user strikes the target with its burning tusks, then clamps them shut. The target can't escape and takes damage for four to five turns.
+
+| | |
+|---|---|
+| Type | Fire |
+| Category | Physical, makes contact |
+| Power / Accuracy / PP | 80 / 90% / 10 |
+| Effect | The target is trapped for 4 or 5 turns: it can't switch out and loses 1/8 of its max HP every turn |
+
+The effect is the one of the move Bind. The target is freed when the turns run out, or as soon as Emboar leaves the
+field or faints.
+
+- Nothing happens if the move misses or if the target protects itself (Protect…).
+- A Ghost type loses the HP every turn, but can still switch out.
+- **Grip Claw** makes the vise last 7 turns. **Binding Band** raises the damage to 1/6 of max HP per turn.
+- With [Simoom](abilities.md#simoom), the sandstorm adds up with the vise: a target that is not Ground, Rock or Steel
+  loses 3/16 of its max HP per turn in total, about 19%.
+
+**Animation**: Emboar lowers its head, charges, then swings its tusks up while closing them and shakes the target, caught
+in a whirl of flames. To give a model its own animation, add `blazingvise` to the `animations` of its poser.

@@ -6,6 +6,7 @@
 | [Soleil Estival](#soleil-estival) | Summer Sun | `summersun` | Oratoria Solstice |
 | [Plumes Fêlées](#plumes-fêlées) | Cracked Plumes | `crackedplumes` | Aéroptéryx Solstice |
 | [Racines Profondes](#racines-profondes) | Deep Roots | `deeproots` | Mégapagos Solstice |
+| [Simoun](#simoun) | Simoom | `simoom` | Roitiflam Solstice |
 
 ## Nuit Polaire
 
@@ -152,6 +153,45 @@ il ne peut plus être changé, sauf avec Eau Revoir.
 ### Messages en combat
 
 - Quand les racines poussent : « Grâce à son talent Racines Profondes, … se renforce ! », puis la hausse des deux stats.
+
+## Simoun
+
+> Lève une tempête de sable qui dure tant que le Pokémon est au combat. La tempête augmente sa Défense Spéciale s'il est de type Sol. Affaiblit les capacités Eau.
+
+Talent signature de **Roitiflam Solstice** (Sol/Feu). C'est le pendant désertique de Nuit Polaire et de
+Soleil Estival, et il couvre la double faiblesse de Roitiflam Solstice à l'Eau.
+
+### Effets
+
+| Quand | Effet |
+|---|---|
+| À l'entrée au combat | La tempête de sable se lève et remplace le soleil, la pluie ou la neige. |
+| Tant qu'il est sur le terrain | La tempête ne s'arrête pas et aucune météo ordinaire ne peut la remplacer. |
+| Tant que la tempête souffle | La Défense Spéciale du **porteur** augmente de 50 %, à condition qu'il soit de **type Sol**. |
+| Tant que la tempête souffle | Les capacités Eau de **tous** les Pokémon perdent 50 % de puissance. Sans tempête, l'Eau retrouve sa puissance normale. |
+| Quand il sort ou tombe K.O. | Tout s'arrête, y compris la tempête. |
+
+Les deux effets s'additionnent : une capacité Eau spéciale ne lui inflige plus qu'un tiers des dégâts, une
+capacité Eau physique la moitié. La tempête garde ses effets habituels : elle blesse à chaque tour les Pokémon
+qui ne sont pas Sol, Roche ou Acier, alliés compris, et donne +50 % en Défense Spéciale aux types Roche.
+
+### Cas particuliers
+
+- **Face à [Nuit Polaire](#nuit-polaire) et [Soleil Estival](#soleil-estival)** : le dernier talent à s'activer
+  impose sa météo. Quand la tempête est remplacée, l'Eau n'est plus affaiblie par Simoun et le bonus disparaît.
+- **Météos extrêmes** (Terre Finale, Mer Primaire, Souffle Delta) : elles remplacent la tempête, qui ne revient
+  qu'à la prochaine entrée d'un Pokémon avec Simoun.
+- **Ciel Gris et Air Lock** : ils annulent le bonus de Défense Spéciale, mais l'Eau reste affaiblie.
+- **Deux Simoun en jeu** : l'Eau reste à 50 %, et la tempête continue si un seul des deux sort.
+- **Porteur qui n'est pas de type Sol** (talent copié ou échangé, type changé par Détrempage, Téracristallisation…) :
+  il n'a pas le bonus de Défense Spéciale, mais tout le reste du talent fonctionne.
+- **Porteur Sol/Roche** : il a déjà le bonus de la tempête, Simoun ne le double pas.
+- **Brise Moule** n'ignore pas Simoun.
+- **Roche Lisse** ne sert à rien avec ce talent, puisque la tempête est déjà permanente.
+
+### Messages en combat
+
+- À l'entrée : « Le simoun souffle sur le combat ! »
 
 ## Ajouter un talent
 

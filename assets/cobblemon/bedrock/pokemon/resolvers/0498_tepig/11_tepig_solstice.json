@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:tepig",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:tepig_solstice",
+      "model": "cobblemon:tepig_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0498_tepig/tepig_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0498_tepig/tepig_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0498_tepig/tepig_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}
