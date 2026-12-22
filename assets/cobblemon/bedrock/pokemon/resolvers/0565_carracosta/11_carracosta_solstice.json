@@ -14,6 +14,13 @@
     {
       "aspects": [
         "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0565_carracosta/carracosta_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
         "alpha_eyes"
       ],
       "layers": [
