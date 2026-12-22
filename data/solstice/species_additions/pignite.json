@@ -21,11 +21,11 @@
       ],
       "baseStats": {
         "hp": 90,
-        "attack": 93,
-        "defence": 70,
-        "special_attack": 50,
-        "special_defence": 60,
-        "speed": 55
+        "attack": 108,
+        "defence": 75,
+        "special_attack": 25,
+        "special_defence": 75,
+        "speed": 45
       },
       "evYield": {
         "attack": 2,
@@ -61,7 +61,7 @@
         "31:heatcrash",
         "34:stompingtantrum",
         "36:assurance",
-        "39:flamethrower",
+        "39:firepunch",
         "43:highhorsepower",
         "47:headsmash",
         "52:flareblitz",
