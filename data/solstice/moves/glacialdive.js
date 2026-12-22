@@ -8,7 +8,7 @@
   type: "Ice",
   category: "Physical",
   basePower: 100,
-  accuracy: 95,
+  accuracy: 90,
   pp: 10,
   priority: 0,
   target: "normal",

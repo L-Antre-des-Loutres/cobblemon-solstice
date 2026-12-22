@@ -5,6 +5,7 @@
 | [Feuille Glacée](#feuille-glacée) | Frozen Leaf | `frozenleaf` | Torterra (évolution ou N.32) |
 | [Cascade Corail](#cascade-corail) | Coral Cascade | `coralcascade` | Oratoria Solstice (évolution ou N.34) |
 | [Piqué Glacial](#piqué-glacial) | Glacial Dive | `glacialdive` | Aéroptéryx Solstice (évolution ou N.37) |
+| [Floraison Estivale](#floraison-estivale) | Summer Bloom | `summerbloom` | Mégapagos Solstice (évolution ou N.37) |
 
 ## Feuille Glacée
 
@@ -65,6 +66,34 @@ Avec [Plumes Fêlées](talents.md#plumes-fêlées), chaque coup réussi coûte a
 
 **Animation** : le geste d'Aéropique, puis l'impact de Poing Glace et le givre de Laser Glace sur la cible. Pour
 donner à un modèle sa propre animation, ajouter `glacialdive` dans les `animations` de son poser.
+
+## Floraison Estivale
+
+> Le jardin du lanceur fleurit d'un coup et frappe la cible. Le lanceur plante ses racines : il récupère des PV à chaque tour, mais ne peut plus quitter le terrain.
+
+| | |
+|---|---|
+| Type | Plante |
+| Catégorie | Physique, sans contact |
+| Puissance / Précision / PP | 85 / 100 % / 10 |
+| Effet | Si elle touche, le lanceur reçoit l'effet de Racines |
+
+L'effet est celui de l'attaque Racines : le lanceur récupère 1/16 de ses PV max à la fin de chaque tour, ne peut
+plus être changé, et Hurlement ou Cyclone ne le font plus sortir.
+
+- Les racines ne poussent que si l'attaque touche : rien si la cible se protège (Abri…) ou est immunisée
+  (Herbivore…). Contre un Clone, elles poussent quand même.
+- S'il est déjà enraciné, l'attaque inflige seulement ses dégâts : le soin ne se cumule pas.
+- Un lanceur de type Spectre peut quand même être changé. Eau Revoir, que Mégapagos apprend au N.39, le fait aussi
+  sortir malgré les racines.
+- Avec [Racines Profondes](talents.md#racines-profondes), planter ses racines donne aussi à Mégapagos +1 en Attaque
+  et +1 en Défense, et le soin augmente de 50 %.
+- Sous le [Soleil Estival](talents.md#soleil-estival) d'Oratoria Solstice, elle perd 50 % de puissance comme toutes
+  les attaques Plante. Le soin, lui, ne change pas.
+
+**Animation** : le lanceur saute et s'écrase au sol, comme Plaquage. Le choc secoue la cible dans une explosion de
+feuilles, puis des pousses sortent autour du lanceur. Pour donner à un
+modèle sa propre animation, ajouter `summerbloom` dans les `animations` de son poser.
 
 ## Ajouter une attaque
 

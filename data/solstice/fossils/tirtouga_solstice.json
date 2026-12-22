@@ -1,0 +1,13 @@
+{
+  "fossils": [
+    {
+      "items": "cobblemon:cover_fossil",
+      "components": {
+        "minecraft:custom_data": {
+          "solstice": "cover_fossil"
+        }
+      }
+    }
+  ],
+  "result": "tirtouga solstice"
+}

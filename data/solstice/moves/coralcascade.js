@@ -2,8 +2,6 @@
  * Cascade Corail (Coral Cascade) : attaque signature d'Oratoria Solstice.
  * Les éclats de corail restent plantés chez l'adversaire : une rangée de Picots à chaque coup,
  * comme Vagues à Lames. Fiche : docs/attaques.md
- * Attention : uniquement des commentaires comme celui-ci, car Cobblemon met le script
- * sur une seule ligne.
  */
 ({
   name: "Coral Cascade",

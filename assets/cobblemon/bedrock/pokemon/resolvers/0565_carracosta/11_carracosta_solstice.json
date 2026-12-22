@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:carracosta",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:carracosta_solstice",
+      "model": "cobblemon:carracosta_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0565_carracosta/carracosta_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0565_carracosta/carracosta_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0565_carracosta/carracosta_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

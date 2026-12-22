@@ -1,0 +1,165 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('carracosta_solstice', 'cry')"
+  },
+  "firstPersonCameraOffset": {
+    "seat_1": [
+      0,
+      0.45,
+      0
+    ]
+  },
+  "portraitScale": 1.9,
+  "portraitTranslation": [
+    -0.5,
+    1.12,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('carracosta_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseName": "battle-standing",
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('carracosta_solstice', 'blink')"
+      ]
+    },
+    "floating": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'water_idle')"
+      ],
+      "isTouchingWater": true,
+      "poseName": "floating",
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('carracosta_solstice', 'blink')"
+      ]
+    },
+    "in-air": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('carracosta_solstice', 'water_idle')"
+      ],
+      "condition": "q.in_air && q.is_ridden",
+      "isBattle": false,
+      "isRideStyle": [
+        "LIQUID"
+      ],
+      "poseTypes": [
+        "STAND",
+        "WALK"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'sleep')"
+      ],
+      "isTouchingWater": false,
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'ground_idle')"
+      ],
+      "isTouchingWater": false,
+      "poseName": "standing",
+      "poseTypes": [
+        "STAND",
+        "PORTRAIT",
+        "PROFILE",
+        "NONE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('carracosta_solstice', 'blink')"
+      ]
+    },
+    "swimming": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'water_swim')"
+      ],
+      "isTouchingWater": true,
+      "poseName": "swimming",
+      "poseTypes": [
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('carracosta_solstice', 'blink')"
+      ]
+    },
+    "underwater-sleep": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'water_sleep')"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": true,
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseName": [
+        "water-sleep"
+      ],
+      "poseTypes": [
+        "SLEEP"
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.bedrock('carracosta_solstice', 'ground_walk')"
+      ],
+      "isTouchingWater": false,
+      "poseName": "walk",
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('carracosta_solstice', 'blink')"
+      ]
+    }
+  },
+  "profileScale": 0.65,
+  "profileTranslation": [
+    0,
+    0.71,
+    0
+  ],
+  "rootBone": "carracosta",
+  "thirdPersonCameraOffset": {
+    "seat_1": [
+      0,
+      0.3,
+      0
+    ],
+    "seat_1_reverse": [
+      0,
+      0.3,
+      0
+    ]
+  },
+  "thirdPersonCameraOffsetNoViewBobbing": {
+    "seat_1": [
+      0,
+      0.3,
+      0
+    ],
+    "seat_1_reverse": [
+      0,
+      0.3,
+      0
+    ]
+  }
+}

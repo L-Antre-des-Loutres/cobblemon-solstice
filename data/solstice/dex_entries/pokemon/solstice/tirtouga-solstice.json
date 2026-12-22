@@ -1,0 +1,15 @@
+{
+  "id": "solstice:tirtouga-solstice",
+  "speciesId": "cobblemon:tirtouga",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

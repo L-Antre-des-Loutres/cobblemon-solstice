@@ -1,0 +1,119 @@
+{
+  "rootBone": "tirtouga",
+  "portraitScale": 2.2,
+  "portraitTranslation": [
+    -0.4,
+    -0.35,
+    0
+  ],
+  "profileScale": 0.9,
+  "profileTranslation": [
+    0,
+    0.45,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('tirtouga_solstice', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseName": "standing",
+      "poseTypes": [
+        "STAND",
+        "PORTRAIT",
+        "PROFILE",
+        "NONE"
+      ],
+      "isTouchingWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tirtouga_solstice', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tirtouga_solstice', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "poseName": "battle-standing",
+      "poseTypes": [
+        "STAND"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tirtouga_solstice', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tirtouga_solstice', 'blink')"
+      ]
+    },
+    "walking": {
+      "poseName": "walk",
+      "poseTypes": [
+        "WALK"
+      ],
+      "isTouchingWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tirtouga_solstice', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tirtouga_solstice', 'blink')"
+      ]
+    },
+    "floating": {
+      "poseName": "floating",
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tirtouga_solstice', 'water_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tirtouga_solstice', 'blink')"
+      ]
+    },
+    "swimming": {
+      "poseName": "swimming",
+      "poseTypes": [
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tirtouga_solstice', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tirtouga_solstice', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "isTouchingWater": false,
+      "animations": [
+        "q.bedrock('tirtouga_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      }
+    },
+    "underwater-sleep": {
+      "poseName": "water-sleep",
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": true,
+      "animations": [
+        "q.bedrock('tirtouga_solstice', 'water_sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      }
+    }
+  }
+}

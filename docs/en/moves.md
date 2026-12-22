@@ -7,6 +7,7 @@
 | [Frozen Leaf](#frozen-leaf) | `frozenleaf` | Solstice Torterra (evolution or Lv. 32) |
 | [Coral Cascade](#coral-cascade) | `coralcascade` | Solstice Primarina (evolution or Lv. 34) |
 | [Glacial Dive](#glacial-dive) | `glacialdive` | Solstice Archeops (evolution or Lv. 37) |
+| [Summer Bloom](#summer-bloom) | `summerbloom` | Solstice Carracosta (evolution or Lv. 37) |
 
 ## Frozen Leaf
 
@@ -68,3 +69,31 @@ failure costs half.
 
 **Animation**: the motion of Aerial Ace, then the impact of Ice Punch and the frost of Ice Beam on the
 target. To give a model its own animation, add `glacialdive` to the `animations` of its poser.
+
+## Summer Bloom
+
+> The user's garden bursts into bloom and strikes the target. The user also lays roots that restore its HP every turn, but it can't switch out.
+
+| | |
+|---|---|
+| Type | Grass |
+| Category | Physical, no contact |
+| Power / Accuracy / PP | 85 / 100% / 10 |
+| Effect | If it hits, the user gains the effect of Ingrain |
+
+The effect is the one of the move Ingrain: the user restores 1/16 of its max HP at the end of each turn, can no
+longer switch out, and Roar or Whirlwind can no longer force it out.
+
+- The roots only grow if the move hits: nothing happens if the target protects itself (Protect…) or is immune
+  (Sap Sipper…). Against a Substitute, they still grow.
+- If the user is already rooted, the move only deals damage: the healing does not stack.
+- A Ghost-type user can still switch out. Flip Turn, which Carracosta learns at Lv. 39, also gets it out despite
+  the roots.
+- With [Deep Roots](abilities.md#deep-roots), taking root also gives Carracosta +1 Attack and +1 Defense,
+  and the healing rises by 50%.
+- Under the [Summer Sun](abilities.md#summer-sun) of Solstice Primarina, it loses 50% of its power like every
+  Grass-type move. The healing does not change.
+
+**Animation**: the user leaps and crashes to the ground, like Body Slam. The shock shakes the target in a burst of
+leaves, then sprouts grow around the user. To give a model its own
+animation, add `summerbloom` to the `animations` of its poser.
