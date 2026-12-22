@@ -1,0 +1,23 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["summerbloom", "blunt", "physical"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.play_animation(q.bedrock_stateful('bodyslam', 'actor'));", "q.sound('move.bodyslam.actor_1');"] },
+    { "type": "entity_particles", "effect": "cobblemon:razorleaf_actorexcess", "entityCondition": "q.entity.is_user == true", "locators": ["middle"] },
+    { "type": "pause", "pause": 1.2 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.bodyslam.actor_2');", "q.sound('move.bulldoze.actor');"] },
+    { "type": "entity_particles", "effect": "cobblemon:bulldoze_actorquake", "entityCondition": "q.entity.is_user == true", "locators": ["root"] },
+    { "type": "entity_particles", "effect": "cobblemon:leafstorm_target", "entityCondition": "q.entity.is_user == true", "locators": ["root"] },
+    { "type": "pause", "pause": 0.2 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.play_animation(q.bedrock_stateful('bulldoze', 'target'));", "q.sound('impact.grass');", "q.sound('move.leafstorm.target');"] },
+    { "type": "entity_particles", "effect": "cobblemon:bodyslam_impactfloor", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["root"] },
+    { "type": "entity_particles", "effect": "cobblemon:impact_grass", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_particles", "effect": "cobblemon:multi_hit_grass", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_particles", "effect": "cobblemon:leafstorm_target", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 0.6 },
+    { "type": "entity_particles", "effect": "cobblemon:leechseed_sproutpassive", "entityCondition": "q.entity.is_user == true", "locators": ["root"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.leechseed.target');"] },
+    { "type": "pause", "pause": 1.4 }
+  ]
+}

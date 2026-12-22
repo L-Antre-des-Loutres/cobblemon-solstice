@@ -17,16 +17,15 @@
       "primaryType": "rock",
       "secondaryType": "grass",
       "abilities": [
-        "solidrock",
         "sturdy",
-        "h:grasspelt"
+        "h:sturdy"
       ],
       "baseStats": {
-        "hp": 60,
-        "attack": 78,
-        "defence": 98,
-        "special_attack": 40,
-        "special_defence": 57,
+        "hp": 72,
+        "attack": 81,
+        "defence": 104,
+        "special_attack": 15,
+        "special_defence": 61,
         "speed": 22
       },
       "evYield": {
@@ -62,6 +61,7 @@
         "30:curse",
         "33:irondefense",
         "36:seedbomb",
+        "39:flipturn",
         "39:sunnyday",
         "42:woodhammer",
         "45:shellsmash",
@@ -86,6 +86,7 @@
         "tm:endure",
         "tm:energyball",
         "tm:facade",
+        "tm:flipturn",
         "tm:gigadrain",
         "tm:grassknot",
         "tm:grassyterrain",
@@ -122,6 +123,7 @@
         "tutor:block",
         "tutor:bulldoze",
         "tutor:earthpower",
+        "tutor:flipturn",
         "tutor:gigadrain",
         "tutor:irondefense",
         "tutor:irontail",
@@ -155,7 +157,9 @@
           "variant": "level_up",
           "result": "carracosta solstice",
           "consumeHeldItem": false,
-          "learnableMoves": [],
+          "learnableMoves": [
+            "summerbloom"
+          ],
           "requirements": [
             {
               "variant": "level",
