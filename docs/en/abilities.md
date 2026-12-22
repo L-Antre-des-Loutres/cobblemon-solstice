@@ -157,7 +157,7 @@ switch out, except with Flip Turn.
 
 ## Simoom
 
-> Whips up a sandstorm that lasts as long as the Pokémon is in battle. The sandstorm boosts its Sp. Def stat. Weakens Water-type moves.
+> Whips up a sandstorm that lasts as long as the Pokémon is in battle. The sandstorm boosts its Sp. Def stat if it is a Ground type. Weakens Water-type moves.
 
 Signature ability of **Solstice Emboar** (Ground/Fire). It is the desert counterpart of Polar Night and Summer
 Sun, and it covers Solstice Emboar's double weakness to Water.
@@ -168,7 +168,7 @@ Sun, and it covers Solstice Emboar's double weakness to Water.
 |---|---|
 | On entering battle | A sandstorm kicks up and replaces sun, rain or snow. |
 | While it is on the field | The sandstorm never stops, and no ordinary weather can replace it. |
-| While the sandstorm rages | The **holder's** Special Defense rises by 50%. |
+| While the sandstorm rages | The **holder's** Special Defense rises by 50%, as long as it is a **Ground type**. |
 | While the sandstorm rages | Water-type moves used by **any** Pokémon lose 50% of their power. Without a sandstorm, Water goes back to its normal power. |
 | When it switches out or faints | Everything stops, including the sandstorm. |
 
@@ -184,7 +184,9 @@ allies included, and it gives Rock types +50% Special Defense.
   back the next time a Pokémon with Simoom enters battle.
 - **Cloud Nine and Air Lock**: they cancel the Special Defense boost, but Water is still weakened.
 - **Two Simooms in play**: Water stays at 50%, and the sandstorm keeps raging if only one of them leaves.
-- **Rock-type holder**: it already gets the sandstorm's boost, and Simoom does not double it.
+- **Holder that is not a Ground type** (copied or swapped ability, type changed by Soak, Terastallization…): it
+  does not get the Special Defense boost, but the rest of the ability still works.
+- **Ground/Rock holder**: it already gets the sandstorm's boost, and Simoom does not double it.
 - **Mold Breaker** does not ignore Simoom.
 - **Smooth Rock** does nothing with this ability, since the sandstorm is already permanent.
 

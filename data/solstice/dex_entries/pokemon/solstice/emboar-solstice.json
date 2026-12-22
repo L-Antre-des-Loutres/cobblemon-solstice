@@ -1,0 +1,15 @@
+{
+  "id": "solstice:emboar-solstice",
+  "speciesId": "cobblemon:emboar",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

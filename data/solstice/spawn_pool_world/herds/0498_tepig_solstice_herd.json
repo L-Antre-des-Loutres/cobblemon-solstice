@@ -1,0 +1,101 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "tepig-solstice-herd-1",
+      "type": "pokemon-herd",
+      "presets": [
+        "natural"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "levelRange": "5-53",
+      "maxHerdSize": 4,
+      "weight": 50.0,
+      "herdablePokemon": [
+        {
+          "pokemon": "tepig solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "8-29",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 7,
+          "weight": 80.0
+        },
+        {
+          "pokemon": "pignite solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "20-37",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 2,
+          "weight": 18.0
+        },
+        {
+          "pokemon": "emboar solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "36-48",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 1,
+          "weight": 2.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#solstice:scorching"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    },
+    {
+      "id": "tepig-solstice-herd-2",
+      "type": "pokemon-herd",
+      "presets": [
+        "natural"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "levelRange": "5-53",
+      "maxHerdSize": 4,
+      "weight": 50.0,
+      "herdablePokemon": [
+        {
+          "pokemon": "tepig solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "8-29",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 7,
+          "weight": 80.0
+        },
+        {
+          "pokemon": "pignite solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "20-37",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 2,
+          "weight": 18.0
+        },
+        {
+          "pokemon": "emboar solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "36-48",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 1,
+          "weight": 2.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#cobblemon:nether/is_basalt"
+        ]
+      }
+    }
+  ]
+}

@@ -37,9 +37,9 @@
     this.field.clearWeather();
   },
 
-  /* +50 % en Défense Spéciale sous la tempête de sable. Un type Roche a déjà ce bonus : il ne le reçoit pas deux fois. */
+  /* +50 % en Défense Spéciale sous la tempête de sable, seulement si le porteur est de type Sol. Un Sol/Roche a déjà ce bonus : il ne le reçoit pas deux fois. */
   onModifySpD(spd, pokemon) {
-    if (this.field.isWeather("sandstorm") && !pokemon.hasType("Rock")) return this.chainModify(1.5);
+    if (this.field.isWeather("sandstorm") && pokemon.hasType("Ground") && !pokemon.hasType("Rock")) return this.chainModify(1.5);
   },
 
   /* Eau à 50 % pour tous, tant que la tempête de sable souffle. Un seul porteur agit par capacité : l'effet ne se cumule pas. */

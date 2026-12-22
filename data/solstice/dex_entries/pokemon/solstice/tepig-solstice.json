@@ -1,0 +1,15 @@
+{
+  "id": "solstice:tepig-solstice",
+  "speciesId": "cobblemon:tepig",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

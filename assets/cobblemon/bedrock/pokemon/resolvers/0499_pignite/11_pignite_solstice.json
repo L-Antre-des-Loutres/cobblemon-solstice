@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:pignite",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:pignite_solstice",
+      "model": "cobblemon:pignite_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0499_pignite/pignite_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0499_pignite/pignite_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0499_pignite/pignite_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

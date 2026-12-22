@@ -1,0 +1,131 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('tepig_solstice', 'cry')",
+    "recoil": "q.bedrock_stateful('tepig_solstice', 'recoil')"
+  },
+  "portraitScale": 1.94,
+  "portraitTranslation": [
+    -0.38,
+    -0.88,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tepig_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'blink')",
+        "q.bedrock_quirk('tepig_solstice', 'sniff_quirk')",
+        "q.bedrock_quirk('tepig_solstice', q.array('lookleft_quirk', 'lookright_quirk'), 20, 40, 1)"
+      ]
+    },
+    "shoulder_left": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tepig_solstice', 'shoulder_left')"
+      ],
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'blink')",
+        "q.bedrock_quirk('tepig_solstice', 'sniff_quirk')",
+        "q.bedrock_quirk('tepig_solstice', q.array('lookleft_quirk', 'lookright_quirk'), 20, 40, 1)"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            -2.5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tepig_solstice', 'shoulder_right')"
+      ],
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'blink')",
+        "q.bedrock_quirk('tepig_solstice', 'sniff_quirk')",
+        "q.bedrock_quirk('tepig_solstice', q.array('lookleft_quirk', 'lookright_quirk'), 20, 40, 1)"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            2.5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('tepig_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'sniff_quirk')"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tepig_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'blink')",
+        "q.bedrock_quirk('tepig_solstice', q.array('lookleft_quirk', 'lookright_quirk', 'sniff_quirk', 'sniffground_quirk'), 20, 40, 1)"
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tepig_solstice', 'ground_walk')"
+      ],
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('tepig_solstice', 'blink')",
+        "q.bedrock_quirk('tepig_solstice', 'sniff_quirk')",
+        "q.bedrock_quirk('tepig_solstice', q.array('lookleft_quirk', 'lookright_quirk'), 20, 40, 1)"
+      ]
+    }
+  },
+  "profileScale": 0.83,
+  "profileTranslation": [
+    0,
+    0.5,
+    0
+  ],
+  "rootBone": "tepig"
+}
