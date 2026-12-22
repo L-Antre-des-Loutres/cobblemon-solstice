@@ -13,8 +13,8 @@
       "pokedex": [
         "solstice.species.pignite-solstice.desc"
       ],
-      "primaryType": "ground",
-      "secondaryType": "fire",
+      "primaryType": "fire",
+      "secondaryType": "ground",
       "abilities": [
         "blaze",
         "h:thickfat"
@@ -196,7 +196,9 @@
           "variant": "level_up",
           "result": "emboar solstice",
           "consumeHeldItem": false,
-          "learnableMoves": [],
+          "learnableMoves": [
+            "blazingvise"
+          ],
           "requirements": [
             {
               "variant": "level",

@@ -13,8 +13,8 @@
       "pokedex": [
         "solstice.species.emboar-solstice.desc"
       ],
-      "primaryType": "ground",
-      "secondaryType": "fire",
+      "primaryType": "fire",
+      "secondaryType": "ground",
       "abilities": [
         "simoom",
         "h:reckless"
@@ -60,6 +60,7 @@
         "28:takedown",
         "31:heatcrash",
         "36:stompingtantrum",
+        "37:blazingvise",
         "38:assurance",
         "43:firepunch",
         "47:highhorsepower",

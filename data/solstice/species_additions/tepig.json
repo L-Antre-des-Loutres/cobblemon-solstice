@@ -13,8 +13,8 @@
       "pokedex": [
         "solstice.species.tepig-solstice.desc"
       ],
-      "primaryType": "ground",
-      "secondaryType": "fire",
+      "primaryType": "fire",
+      "secondaryType": "ground",
       "abilities": [
         "blaze",
         "h:thickfat"

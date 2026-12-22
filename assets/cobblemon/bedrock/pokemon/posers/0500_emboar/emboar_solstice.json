@@ -1,7 +1,8 @@
 {
   "animations": {
     "cry": "q.bedrock_stateful('emboar_solstice', 'cry')",
-    "recoil": "q.bedrock_stateful('emboar_solstice', 'recoil')"
+    "recoil": "q.bedrock_stateful('emboar_solstice', 'recoil')",
+    "blazingvise": "q.bedrock_stateful('emboar_solstice', 'blazingvise')"
   },
   "portraitScale": 2.16,
   "portraitTranslation": [
