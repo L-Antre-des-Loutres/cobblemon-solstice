@@ -134,8 +134,8 @@ in a whirl of flames. To give a model its own animation, add `blazingvise` to th
 | Power / Accuracy / PP | 130 / 90% / 5 |
 | Effect | If it hits, it snows for 5 turns |
 
-This is Solstice Slaking's only Ice-type move. With [Hibernation](abilities.md#hibernation), the snow puts it to sleep
-at once if it has no energy left: it hits very hard, then sleeps for 4 turns and wakes up with 4 energy.
+This is Solstice Slaking's strongest Ice-type move, and the only one that makes snow fall. With
+[Hibernation](abilities.md#hibernation), the snow puts it to sleep at once if it has no energy left: it hits very hard, then sleeps for 4 turns and wakes up with 4 energy.
 
 - If the move misses or the target protects itself (Protect…), no snow falls and it does not fall asleep.
 - The snow replaces ordinary sun, rain and sandstorms.
