@@ -130,8 +130,8 @@ un tourbillon de flammes. Pour donner à un modèle sa propre animation, ajouter
 | Puissance / Précision / PP | 130 / 90 % / 5 |
 | Effet | Si elle touche, il neige pendant 5 tours |
 
-C'est la seule attaque Glace de Monaflèmit Solstice. Avec [Hibernation](talents.md#hibernation), la neige l'endort
-aussitôt s'il n'a plus d'énergie : il frappe très fort, puis passe 4 tours à dormir et se réveille avec 4 énergies.
+C'est l'attaque Glace la plus puissante de Monaflèmit Solstice, et la seule qui fait tomber la neige. Avec
+[Hibernation](talents.md#hibernation), la neige l'endort aussitôt s'il n'a plus d'énergie : il frappe très fort, puis passe 4 tours à dormir et se réveille avec 4 énergies.
 
 - Si l'attaque rate ou si la cible se protège (Abri…), la neige ne tombe pas et il ne s'endort pas.
 - La neige remplace le soleil, la pluie et la tempête de sable ordinaires.

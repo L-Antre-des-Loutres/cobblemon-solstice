@@ -1,5 +1,5 @@
 /*
- * Long Hiver (Long Winter) : attaque signature de Monaflèmit Solstice, sa seule attaque Glace.
+ * Long Hiver (Long Winter) : attaque signature de Monaflèmit Solstice.
  * Il s'abat de tout son poids sur la cible et fait tomber la neige, qui l'endort avec Hibernation.
  * Fiche : docs/attaques.md
  */
