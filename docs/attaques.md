@@ -121,7 +121,7 @@ un tourbillon de flammes. Pour donner à un modèle sa propre animation, ajouter
 
 ## Long Hiver
 
-> Le lanceur s'abat de tout son poids sur la cible dans un souffle glacé, puis la neige se met à tomber.
+> Le lanceur s'abat de tout son poids sur la cible dans un souffle glacé, puis la neige se met à tomber. Échoue si la météo empêche la neige.
 
 | | |
 |---|---|
@@ -131,13 +131,14 @@ un tourbillon de flammes. Pour donner à un modèle sa propre animation, ajouter
 | Effet | Si elle touche, il neige pendant 5 tours |
 
 C'est la seule attaque Glace de Monaflèmit Solstice. Avec [Hibernation](talents.md#hibernation), la neige l'endort
-aussitôt : il frappe très fort, puis perd ses 4 tours suivants.
+aussitôt s'il n'a plus d'énergie : il frappe très fort, puis passe 4 tours à dormir et se réveille avec 4 énergies.
 
 - Si l'attaque rate ou si la cible se protège (Abri…), la neige ne tombe pas et il ne s'endort pas.
 - La neige remplace le soleil, la pluie et la tempête de sable ordinaires.
-- Une météo permanente ([Soleil Estival](talents.md#soleil-estival), [Simoun](talents.md#simoun)) ou extrême empêche
-  la neige de tomber, mais pas l'attaque d'infliger ses dégâts.
-- **Roche Glace** fait durer la neige 8 tours, donc son sommeil aussi.
+- **Elle échoue** si la neige ne peut pas tomber, à cause d'une météo permanente ([Soleil Estival](talents.md#soleil-estival),
+  [Simoun](talents.md#simoun)) ou extrême.
+- **Roche Glace** fait durer la neige 8 tours : il fait le plein, puis attaque en gardant
+  quelques tours le bonus de Défense.
 - **Blabla Dodo** peut la lancer pendant qu'il dort. La neige en cours n'est pas prolongée.
 
 **Animation** : Monaflèmit roule et s'écrase sur la cible dans le souffle de Blizzard, puis le givre de Laser Glace la

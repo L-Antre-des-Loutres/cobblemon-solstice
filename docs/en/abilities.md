@@ -197,35 +197,54 @@ allies included, and it gives Rock types +50% Special Defense.
 
 ## Hibernation
 
-> The Pokémon sleeps while it snows and wakes up in the sun. The rest of the time it is drowsy, and only acts every other turn.
+> The Pokémon sleeps while it snows and stores up energy. Once awake, it spends that energy to attack every turn with more power. Without energy, it only acts every other turn.
 
 Signature ability and **only ability** of **Solstice Slaking** (Normal/Ice), with no Hidden Ability. Like Truant,
-which it replaces, it is the price of its very high stats (670 in total).
+which it replaces, it is the price of its very high stats (670 in total): it has to sleep to earn its attacking turns.
 
 ### Effects
 
-| Weather | State | Effect |
-|---|---|---|
-| Snow | Hibernating | It falls asleep at once and only wakes up when the snow stops. |
-| None, rain or sandstorm | Drowsy | It acts every other turn, as with Truant. |
-| Sun | Awake | It acts every turn and nothing can put it to sleep. If it was asleep, it wakes up. |
+| When | Effect |
+|---|---|
+| It is snowing and it has no energy | It falls asleep at once and gains 1 energy for each turn spent sleeping, up to 4. |
+| Awake, with energy | It acts every turn and spends 1 energy. Its moves gain 30% power, and nothing can put it to sleep: not snow, Spore or Rest. |
+| Awake, without energy | It is drowsy: it acts every other turn, **even in the sun**. |
+| When it leaves the field | It keeps all its energy for its return, but gains none while waiting. |
+
+**Four things wake it up:**
+
+- **Full energy**, so after 4 full turns of sleep, even if it is still snowing.
+- **The end of the snow.**
+- **The sun.** As long as it shines, nothing can put it to sleep, not even Rest.
+- **A super effective hit**, if it has energy.
+
+If it wakes up while it is still snowing, it stays up until it has spent everything, then falls asleep again.
 
 Snow also gives it its usual boost: +50% Defense for Ice types.
 
 ### Special cases
 
-- **Sleep Talk and Snore** work while it is hibernating.
+- **If it still has energy when it uses Long Winter** or comes back in the snow, it stays up. It only falls asleep again
+  once it has spent everything.
+- **In every new battle**, it starts with no energy.
+- **When it spends its last energy**, it is drowsy on the next turn.
+- **Rest fails** while it has energy left, but works if it spends its last one on it.
+- **Spent energy is lost**, even if the move misses or the target protects itself.
+- **Sleep Talk and Snore** work while it is asleep, but that turn gives it no energy.
+- **Ordinary sleep** (Rest, Spore…) without snow gives it no energy.
 - **Burn, poison, paralysis**: as with Rest, sleep replaces them, so it is cured.
-- **Lum Berry, Chesto Berry, Heal Bell**: they wake it up, but it falls asleep again at once if it is still snowing.
-- **Misty Terrain and Electric Terrain** keep it from sleeping: in snow, it is drowsy.
-- **In the sun, Rest fails**, and so do Yawn and other moves that cause sleep.
-- **Cloud Nine, Air Lock**, and **Utility Umbrella** in the sun: the weather no longer affects it, so it is drowsy.
-- **If it switches out asleep**, it wakes up when it comes back, unless it is still snowing.
-- **Against [Polar Night](#polar-night)**: the snow is permanent, so it sleeps as long as the holder is on the field.
-- **With [Summer Sun](#summer-sun)**: the sun is permanent, so it stays awake as long as the holder is there.
+- **Lum Berry, Chesto Berry, Heal Bell**: they wake it up. It falls asleep again at once if it is still snowing
+  and it has no energy.
+- **Misty Terrain and Electric Terrain** keep it from sleeping: in snow, it therefore gains no energy.
+- **Cloud Nine, Air Lock**, and **Utility Umbrella** in the sun: the weather no longer affects it.
+- **With [Summer Sun](#summer-sun)**: the sun is permanent, so it never sleeps and can only spend energy gained
+  beforehand.
+- **With [Polar Night](#polar-night)**: the snow is permanent, so it alternates on its own between 4 turns of sleep and
+  4 turns of attacks.
 - **The ability cannot be copied or swapped**, but Gastro Acid suppresses it.
 
 ### Battle messages
 
 - When it falls asleep in the snow: "… is hibernating under the snow..."
+- After each turn of sleep: "… is storing up energy in its sleep (1/4)!"
 - When it loses its turn: "… is drowsing..."

@@ -13,7 +13,12 @@
   priority: 0,
   target: "normal",
   flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
-  /* Seulement si l'attaque a touché. Une météo permanente ou extrême empêche la neige, pas les dégâts. */
+  /* Elle échoue si la neige ne peut pas tomber : météo permanente d'un talent Solstice, ou météo extrême. */
+  onTry(source) {
+    if (this.field.weather === "snow") return;
+    if (!this.runEvent("SetWeather", source, source, this.dex.conditions.get("snow"))) return false;
+  },
+  /* Seulement si l'attaque a touché. */
   onAfterMoveSecondarySelf(source, target, move) {
     this.field.setWeather("snow", source, move);
   },

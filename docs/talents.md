@@ -196,37 +196,57 @@ qui ne sont pas Sol, Roche ou Acier, alliés compris, et donne +50 % en Défense
 
 ## Hibernation
 
-> Le Pokémon dort tant qu'il neige et s'éveille au soleil. Le reste du temps, il somnole et n'agit qu'un tour sur deux.
+> Le Pokémon dort tant qu'il neige et accumule de l'énergie. À son réveil, il la dépense pour attaquer plus fort à chaque tour. Sans énergie, il n'agit qu'un tour sur deux.
 
 Talent signature et **seul talent** de **Monaflèmit Solstice** (Normal/Glace), sans talent caché. Comme
-Absentéisme qu'il remplace, c'est la contrepartie de ses stats très élevées (670 au total).
+Absentéisme qu'il remplace, c'est la contrepartie de ses stats très élevées (670 au total) : il doit dormir pour
+gagner ses tours d'attaque.
 
 ### Effets
 
-| Météo | État | Effet |
-|---|---|---|
-| Neige | Il hiberne | Il s'endort aussitôt et ne se réveille que quand la neige s'arrête. |
-| Aucune, pluie ou tempête de sable | Il somnole | Il agit un tour sur deux, comme avec Absentéisme. |
-| Soleil | Il est éveillé | Il agit à chaque tour et rien ne peut l'endormir. S'il dormait, il se réveille. |
+| Quand | Effet |
+|---|---|
+| Il neige et il n'a plus d'énergie | Il s'endort aussitôt et gagne 1 énergie par tour passé à dormir, 4 au maximum. |
+| Réveillé, avec de l'énergie | Il agit à chaque tour et dépense 1 énergie. Ses attaques gagnent 30 % de puissance, et rien ne peut l'endormir : ni la neige, ni Spore, ni Repos. |
+| Réveillé, sans énergie | Il somnole : il agit un tour sur deux, **même au soleil**. |
+| Quand il quitte le terrain | Il garde toute son énergie pour son retour, mais n'en gagne pas en attendant. |
+
+**Quatre choses le réveillent :**
+
+- **Le plein d'énergie**, donc après 4 tours de sommeil complets, même s'il neige encore.
+- **La fin de la neige.**
+- **Le soleil.** Tant qu'il brille, rien ne peut l'endormir, pas même Repos.
+- **Un coup super efficace**, s'il a de l'énergie.
+
+S'il se réveille alors qu'il neige encore, il reste debout jusqu'à ce qu'il ait tout dépensé, puis se rendort.
 
 La neige lui donne aussi son bonus habituel : +50 % en Défense aux types Glace.
 
 ### Cas particuliers
 
-- **Blabla Dodo et Ronflement** fonctionnent pendant qu'il hiberne.
+- **S'il lui reste de l'énergie quand il lance Long Hiver** ou revient sous la neige, il reste debout. Il ne se rendort
+  qu'après avoir tout dépensé.
+- **À chaque nouveau combat**, il commence sans énergie.
+- **Dès qu'il dépense sa dernière énergie**, il passe le tour suivant à somnoler.
+- **Repos échoue** tant qu'il lui reste de l'énergie, mais réussit s'il y dépense la dernière.
+- **Une énergie dépensée est perdue**, même si l'attaque rate ou si la cible se protège.
+- **Blabla Dodo et Ronflement** fonctionnent pendant qu'il dort, mais ce tour ne lui rapporte pas d'énergie.
+- **Un sommeil ordinaire** (Repos, Spore…) sans neige ne lui rapporte pas d'énergie.
 - **Brûlure, poison, paralysie** : comme avec Repos, le sommeil les remplace, donc il en est guéri.
-- **Baie Prine, Baie Maron, Glas de Soin** : ils le réveillent, mais il se rendort aussitôt s'il neige encore.
-- **Champ Brumeux et Champ Électrifié** l'empêchent de dormir : sous la neige, il somnole.
-- **Au soleil, Repos échoue**, tout comme Bâillement et les autres attaques qui endorment.
-- **Ciel Gris, Air Lock**, et **Parapluie Solide** au soleil : la météo n'a plus d'effet sur lui, il somnole.
-- **S'il sort endormi**, il se réveille en revenant, sauf s'il neige encore.
-- **Face à [Nuit Polaire](#nuit-polaire)** : la neige est permanente, il dort tant que son porteur reste sur le terrain.
-- **Avec [Soleil Estival](#soleil-estival)** : le soleil est permanent, il reste éveillé tant que son porteur est là.
+- **Baie Prine, Baie Maron, Glas de Soin** : ils le réveillent. Il se rendort aussitôt s'il neige encore et
+  qu'il n'a pas d'énergie.
+- **Champ Brumeux et Champ Électrifié** l'empêchent de dormir : sous la neige, il ne gagne donc pas d'énergie.
+- **Ciel Gris, Air Lock**, et **Parapluie Solide** au soleil : la météo n'a plus d'effet sur lui.
+- **Avec [Soleil Estival](#soleil-estival)** : le soleil est permanent, il ne dort jamais, donc il ne peut dépenser que l'énergie
+  gagnée avant.
+- **Avec [Nuit Polaire](#nuit-polaire)** : la neige est permanente, il alterne tout seul 4 tours de sommeil et 4 tours
+  d'attaque.
 - **Le talent ne peut être ni copié ni échangé**, mais Suc Digestif l'annule.
 
 ### Messages en combat
 
 - Quand il s'endort sous la neige : « … hiberne sous la neige... »
+- Après chaque tour de sommeil : « … accumule de l'énergie en dormant (1/4) ! »
 - Quand il perd son tour : « … somnole... »
 
 ## Ajouter un talent

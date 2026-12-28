@@ -125,7 +125,7 @@ in a whirl of flames. To give a model its own animation, add `blazingvise` to th
 
 ## Long Winter
 
-> The user crashes down on the target with its full weight in an icy gust, then snow starts to fall.
+> The user crashes down on the target with its full weight in an icy gust, then snow starts to fall. Fails if the weather keeps snow from falling.
 
 | | |
 |---|---|
@@ -135,13 +135,14 @@ in a whirl of flames. To give a model its own animation, add `blazingvise` to th
 | Effect | If it hits, it snows for 5 turns |
 
 This is Solstice Slaking's only Ice-type move. With [Hibernation](abilities.md#hibernation), the snow puts it to sleep
-at once: it hits very hard, then loses its next 4 turns.
+at once if it has no energy left: it hits very hard, then sleeps for 4 turns and wakes up with 4 energy.
 
 - If the move misses or the target protects itself (Protect…), no snow falls and it does not fall asleep.
 - The snow replaces ordinary sun, rain and sandstorms.
-- Permanent weather ([Summer Sun](abilities.md#summer-sun), [Simoom](abilities.md#simoom)) or extreme weather keeps the
-  snow from falling, but the move still deals its damage.
-- **Icy Rock** makes the snow last 8 turns, and so its sleep too.
+- **It fails** if snow cannot fall, because of permanent weather ([Summer Sun](abilities.md#summer-sun),
+  [Simoom](abilities.md#simoom)) or extreme weather.
+- **Icy Rock** makes the snow last 8 turns: it fills up, then attacks while keeping the Defense boost
+  for a few turns.
 - **Sleep Talk** can use it while it is asleep. The snow already falling is not extended.
 
 **Animation**: Slaking rolls and crashes onto the target in Blizzard's gust, then Ice Beam's frost covers it. To give a
