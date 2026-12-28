@@ -9,6 +9,7 @@
 | [Glacial Dive](#glacial-dive) | `glacialdive` | Solstice Archeops (evolution or Lv. 37) |
 | [Summer Bloom](#summer-bloom) | `summerbloom` | Solstice Carracosta (evolution or Lv. 37) |
 | [Blazing Vise](#blazing-vise) | `blazingvise` | Solstice Emboar (evolution or Lv. 37) |
+| [Long Winter](#long-winter) | `longwinter` | Solstice Slaking (Lv. 36) |
 
 ## Frozen Leaf
 
@@ -121,3 +122,27 @@ field or faints.
 
 **Animation**: Emboar lowers its head, charges, then swings its tusks up while closing them and shakes the target, caught
 in a whirl of flames. To give a model its own animation, add `blazingvise` to the `animations` of its poser.
+
+## Long Winter
+
+> The user crashes down on the target with its full weight in an icy gust, then snow starts to fall.
+
+| | |
+|---|---|
+| Type | Ice |
+| Category | Physical, makes contact |
+| Power / Accuracy / PP | 130 / 90% / 5 |
+| Effect | If it hits, it snows for 5 turns |
+
+This is Solstice Slaking's only Ice-type move. With [Hibernation](abilities.md#hibernation), the snow puts it to sleep
+at once: it hits very hard, then loses its next 4 turns.
+
+- If the move misses or the target protects itself (Protect…), no snow falls and it does not fall asleep.
+- The snow replaces ordinary sun, rain and sandstorms.
+- Permanent weather ([Summer Sun](abilities.md#summer-sun), [Simoom](abilities.md#simoom)) or extreme weather keeps the
+  snow from falling, but the move still deals its damage.
+- **Icy Rock** makes the snow last 8 turns, and so its sleep too.
+- **Sleep Talk** can use it while it is asleep. The snow already falling is not extended.
+
+**Animation**: Slaking rolls and crashes onto the target in Blizzard's gust, then Ice Beam's frost covers it. To give a
+model its own animation, add `longwinter` to the `animations` of its poser.

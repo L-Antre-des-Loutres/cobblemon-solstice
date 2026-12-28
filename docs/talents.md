@@ -7,6 +7,7 @@
 | [Plumes Fêlées](#plumes-fêlées) | Cracked Plumes | `crackedplumes` | Aéroptéryx Solstice |
 | [Racines Profondes](#racines-profondes) | Deep Roots | `deeproots` | Mégapagos Solstice |
 | [Simoun](#simoun) | Simoom | `simoom` | Roitiflam Solstice |
+| [Hibernation](#hibernation) | Hibernation | `hibernation` | Monaflèmit Solstice |
 
 ## Nuit Polaire
 
@@ -192,6 +193,41 @@ qui ne sont pas Sol, Roche ou Acier, alliés compris, et donne +50 % en Défense
 ### Messages en combat
 
 - À l'entrée : « Le simoun souffle sur le combat ! »
+
+## Hibernation
+
+> Le Pokémon dort tant qu'il neige et s'éveille au soleil. Le reste du temps, il somnole et n'agit qu'un tour sur deux.
+
+Talent signature et **seul talent** de **Monaflèmit Solstice** (Normal/Glace), sans talent caché. Comme
+Absentéisme qu'il remplace, c'est la contrepartie de ses stats très élevées (670 au total).
+
+### Effets
+
+| Météo | État | Effet |
+|---|---|---|
+| Neige | Il hiberne | Il s'endort aussitôt et ne se réveille que quand la neige s'arrête. |
+| Aucune, pluie ou tempête de sable | Il somnole | Il agit un tour sur deux, comme avec Absentéisme. |
+| Soleil | Il est éveillé | Il agit à chaque tour et rien ne peut l'endormir. S'il dormait, il se réveille. |
+
+La neige lui donne aussi son bonus habituel : +50 % en Défense aux types Glace.
+
+### Cas particuliers
+
+- **Blabla Dodo et Ronflement** fonctionnent pendant qu'il hiberne.
+- **Brûlure, poison, paralysie** : comme avec Repos, le sommeil les remplace, donc il en est guéri.
+- **Baie Prine, Baie Maron, Glas de Soin** : ils le réveillent, mais il se rendort aussitôt s'il neige encore.
+- **Champ Brumeux et Champ Électrifié** l'empêchent de dormir : sous la neige, il somnole.
+- **Au soleil, Repos échoue**, tout comme Bâillement et les autres attaques qui endorment.
+- **Ciel Gris, Air Lock**, et **Parapluie Solide** au soleil : la météo n'a plus d'effet sur lui, il somnole.
+- **S'il sort endormi**, il se réveille en revenant, sauf s'il neige encore.
+- **Face à [Nuit Polaire](#nuit-polaire)** : la neige est permanente, il dort tant que son porteur reste sur le terrain.
+- **Avec [Soleil Estival](#soleil-estival)** : le soleil est permanent, il reste éveillé tant que son porteur est là.
+- **Le talent ne peut être ni copié ni échangé**, mais Suc Digestif l'annule.
+
+### Messages en combat
+
+- Quand il s'endort sous la neige : « … hiberne sous la neige... »
+- Quand il perd son tour : « … somnole... »
 
 ## Ajouter un talent
 

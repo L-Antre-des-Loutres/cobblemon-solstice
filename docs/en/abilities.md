@@ -9,6 +9,7 @@
 | [Cracked Plumes](#cracked-plumes) | `crackedplumes` | Solstice Archeops |
 | [Deep Roots](#deep-roots) | `deeproots` | Solstice Carracosta |
 | [Simoom](#simoom) | `simoom` | Solstice Emboar |
+| [Hibernation](#hibernation) | `hibernation` | Solstice Slaking |
 
 ## Polar Night
 
@@ -193,3 +194,38 @@ allies included, and it gives Rock types +50% Special Defense.
 ### Battle messages
 
 - On entering battle: "The simoom sweeps over the battle!"
+
+## Hibernation
+
+> The Pokémon sleeps while it snows and wakes up in the sun. The rest of the time it is drowsy, and only acts every other turn.
+
+Signature ability and **only ability** of **Solstice Slaking** (Normal/Ice), with no Hidden Ability. Like Truant,
+which it replaces, it is the price of its very high stats (670 in total).
+
+### Effects
+
+| Weather | State | Effect |
+|---|---|---|
+| Snow | Hibernating | It falls asleep at once and only wakes up when the snow stops. |
+| None, rain or sandstorm | Drowsy | It acts every other turn, as with Truant. |
+| Sun | Awake | It acts every turn and nothing can put it to sleep. If it was asleep, it wakes up. |
+
+Snow also gives it its usual boost: +50% Defense for Ice types.
+
+### Special cases
+
+- **Sleep Talk and Snore** work while it is hibernating.
+- **Burn, poison, paralysis**: as with Rest, sleep replaces them, so it is cured.
+- **Lum Berry, Chesto Berry, Heal Bell**: they wake it up, but it falls asleep again at once if it is still snowing.
+- **Misty Terrain and Electric Terrain** keep it from sleeping: in snow, it is drowsy.
+- **In the sun, Rest fails**, and so do Yawn and other moves that cause sleep.
+- **Cloud Nine, Air Lock**, and **Utility Umbrella** in the sun: the weather no longer affects it, so it is drowsy.
+- **If it switches out asleep**, it wakes up when it comes back, unless it is still snowing.
+- **Against [Polar Night](#polar-night)**: the snow is permanent, so it sleeps as long as the holder is on the field.
+- **With [Summer Sun](#summer-sun)**: the sun is permanent, so it stays awake as long as the holder is there.
+- **The ability cannot be copied or swapped**, but Gastro Acid suppresses it.
+
+### Battle messages
+
+- When it falls asleep in the snow: "… is hibernating under the snow..."
+- When it loses its turn: "… is drowsing..."
