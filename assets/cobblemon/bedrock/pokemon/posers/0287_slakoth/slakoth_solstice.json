@@ -1,0 +1,91 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('slakoth_solstice', 'cry')",
+    "physical": "q.bedrock_primary('slakoth_solstice', 'physical', q.curve('symmetrical'))",
+    "status": "q.bedrock_primary('slakoth_solstice', 'status', q.curve('symmetrical'))"
+  },
+  "portraitScale": 1.91,
+  "portraitTranslation": [
+    -0.85,
+    -1.4,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('slakoth_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "namedAnimations": {
+        "cry": "q.bedrock_primary('slakoth_solstice', 'battle_cry', q.curve('symmetrical'))"
+      },
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('slakoth_solstice', 'blink')"
+      ]
+    },
+    "running": {
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('slakoth_solstice', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting",
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('slakoth_solstice', 'blink')"
+      ]
+    },
+    "sleeping": {
+      "animations": [
+        "q.bedrock('slakoth_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('slakoth_solstice', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('slakoth_solstice', 'blink')"
+      ]
+    },
+    "walking": {
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('slakoth_solstice', 'ground_walk')"
+      ],
+      "condition": "!q.is_sprinting",
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('slakoth_solstice', 'blink')"
+      ]
+    }
+  },
+  "profileScale": 0.75,
+  "profileTranslation": [
+    0,
+    0.49,
+    0
+  ],
+  "rootBone": "slakoth"
+}

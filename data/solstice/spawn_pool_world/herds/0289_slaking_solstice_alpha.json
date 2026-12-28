@@ -1,0 +1,63 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "slaking-solstice-alpha-1",
+      "type": "pokemon-herd",
+      "presets": [
+        "natural"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "boss",
+      "levelRange": "34-100",
+      "maxHerdSize": 7,
+      "weight": 10.0,
+      "herdablePokemon": [
+        {
+          "pokemon": "slaking solstice held_item=cobblemon:ice_gem alpha=true",
+          "isLeader": true,
+          "isFollower": false,
+          "levelRange": "1-100",
+          "maxTimes": 1,
+          "weight": 30.0
+        },
+        {
+          "pokemon": "slakoth solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "6-25",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 7,
+          "weight": 80.0
+        },
+        {
+          "pokemon": "vigoroth solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "20-40",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 5,
+          "weight": 70.0
+        },
+        {
+          "pokemon": "slaking solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "37-62",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 3,
+          "weight": 50.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#solstice:winter"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    }
+  ]
+}

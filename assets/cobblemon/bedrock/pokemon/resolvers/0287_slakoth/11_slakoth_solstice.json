@@ -1,0 +1,35 @@
+{
+  "species": "cobblemon:slakoth",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [
+        "solstice"
+      ],
+      "poser": "cobblemon:slakoth_solstice",
+      "model": "cobblemon:slakoth_solstice.geo",
+      "texture": "cobblemon:textures/pokemon/0287_slakoth/slakoth_solstice.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "solstice",
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0287_slakoth/slakoth_solstice_shiny.png"
+    },
+    {
+      "aspects": [
+        "solstice",
+        "alpha_eyes"
+      ],
+      "layers": [
+        {
+          "name": "alpha_eyes",
+          "texture": "cobblemon:textures/pokemon/0287_slakoth/slakoth_solstice_alpha.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "solstice:slakoth-solstice",
+  "speciesId": "cobblemon:slakoth",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}
