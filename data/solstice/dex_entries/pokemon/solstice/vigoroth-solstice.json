@@ -1,0 +1,15 @@
+{
+  "id": "solstice:vigoroth-solstice",
+  "speciesId": "cobblemon:vigoroth",
+  "displayAspects": [],
+  "conditionAspects": [],
+  "forms": [
+    {
+      "displayForm": "Solstice",
+      "unlockForms": [
+        "Solstice"
+      ]
+    }
+  ],
+  "variations": []
+}

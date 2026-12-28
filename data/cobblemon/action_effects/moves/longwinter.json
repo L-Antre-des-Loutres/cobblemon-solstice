@@ -1,0 +1,18 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["longwinter", "bodyslam", "blunt", "physical"] },
+    { "type": "entity_particles", "effect": "cobblemon:blizzard_actor", "locators": ["root"], "targetLocators": ["middle"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.blizzard.actor');"] },
+    { "type": "pause", "pause": 1.25 },
+    { "type": "entity_particles", "effect": "cobblemon:bodyslam_impactfloor", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["root"] },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetburst", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.bodyslam.target');"] },
+    { "type": "pause", "pause": 0.1 },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 0.25 },
+    { "type": "entity_particles", "effect": "cobblemon:icebeam_targetfrost", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "locators": ["target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.icebeam.target_2');"] },
+    { "type": "pause", "pause": 1.4 }
+  ]
+}

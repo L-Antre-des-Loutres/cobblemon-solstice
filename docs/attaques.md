@@ -7,6 +7,7 @@
 | [Piqué Glacial](#piqué-glacial) | Glacial Dive | `glacialdive` | Aéroptéryx Solstice (évolution ou N.37) |
 | [Floraison Estivale](#floraison-estivale) | Summer Bloom | `summerbloom` | Mégapagos Solstice (évolution ou N.37) |
 | [Étau Ardent](#étau-ardent) | Blazing Vise | `blazingvise` | Roitiflam Solstice (évolution ou N.37) |
+| [Long Hiver](#long-hiver) | Long Winter | `longwinter` | Monaflèmit Solstice (N.36) |
 
 ## Feuille Glacée
 
@@ -117,6 +118,31 @@ L'effet est celui d'Étreinte. La cible est libérée à la fin des tours, ou d�
 
 **Animation** : Roitiflam baisse la tête, fonce, puis relève ses défenses en les refermant et secoue la cible, prise dans
 un tourbillon de flammes. Pour donner à un modèle sa propre animation, ajouter `blazingvise` dans les `animations` de son poser.
+
+## Long Hiver
+
+> Le lanceur s'abat de tout son poids sur la cible dans un souffle glacé, puis la neige se met à tomber. Échoue si la météo empêche la neige.
+
+| | |
+|---|---|
+| Type | Glace |
+| Catégorie | Physique, avec contact |
+| Puissance / Précision / PP | 130 / 90 % / 5 |
+| Effet | Si elle touche, il neige pendant 5 tours |
+
+C'est la seule attaque Glace de Monaflèmit Solstice. Avec [Hibernation](talents.md#hibernation), la neige l'endort
+aussitôt s'il n'a plus d'énergie : il frappe très fort, puis passe 4 tours à dormir et se réveille avec 4 énergies.
+
+- Si l'attaque rate ou si la cible se protège (Abri…), la neige ne tombe pas et il ne s'endort pas.
+- La neige remplace le soleil, la pluie et la tempête de sable ordinaires.
+- **Elle échoue** si la neige ne peut pas tomber, à cause d'une météo permanente ([Soleil Estival](talents.md#soleil-estival),
+  [Simoun](talents.md#simoun)) ou extrême.
+- **Roche Glace** fait durer la neige 8 tours : il fait le plein, puis attaque en gardant
+  quelques tours le bonus de Défense.
+- **Blabla Dodo** peut la lancer pendant qu'il dort. La neige en cours n'est pas prolongée.
+
+**Animation** : Monaflèmit roule et s'écrase sur la cible dans le souffle de Blizzard, puis le givre de Laser Glace la
+recouvre. Pour donner à un modèle sa propre animation, ajouter `longwinter` dans les `animations` de son poser.
 
 ## Ajouter une attaque
 

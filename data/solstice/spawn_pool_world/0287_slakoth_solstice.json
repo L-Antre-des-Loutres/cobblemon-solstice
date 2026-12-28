@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "slakoth-solstice-1",
+      "pokemon": "slakoth solstice",
+      "type": "pokemon",
+      "presets": [
+        "natural",
+        "treetop",
+        "wild"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "3-28",
+      "weight": 18.0,
+      "condition": {
+        "biomes": [
+          "#solstice:winter"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    }
+  ]
+}

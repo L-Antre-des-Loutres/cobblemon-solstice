@@ -1,0 +1,90 @@
+{
+  "animations": {
+    "cry": "q.bedrock_stateful('vigoroth_solstice', 'cry')",
+    "physical": "q.bedrock_primary('vigoroth_solstice', 'physical', q.curve('symmetrical'))",
+    "recoil": "q.bedrock_primary('vigoroth_solstice', 'recoil', q.curve('symmetrical'))",
+    "special": "q.bedrock_primary('vigoroth_solstice', 'status', q.curve('symmetrical'))",
+    "status": "q.bedrock_primary('vigoroth_solstice', 'status', q.curve('symmetrical'))"
+  },
+  "portraitScale": 1.83,
+  "portraitTranslation": [
+    -0.5,
+    0.89,
+    0
+  ],
+  "poses": {
+    "battle-standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vigoroth_solstice', 'battle_idle')"
+      ],
+      "isBattle": true,
+      "poseTypes": [
+        "STAND"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vigoroth_solstice', 'blink')"
+      ]
+    },
+    "standing": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vigoroth_solstice', 'ground_idle')"
+      ],
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "NONE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vigoroth_solstice', 'blink')"
+      ],
+      "isBattle": false
+    },
+    "walking": {
+      "animations": [
+        "q.look('head')",
+        "q.biped_walk(0.66, 0.6, 'left_upper_leg', 'right_upper_leg')",
+        "q.bimanual_swing(0.66, 0.6, 'left_upper_arm', 'right_upper_arm')",
+        "q.bedrock('vigoroth_solstice', 'stand')"
+      ],
+      "poseTypes": [
+        "WALK"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vigoroth_solstice', 'blink')"
+      ]
+    },
+    "portrait": {
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vigoroth_solstice', 'stand')"
+      ],
+      "poseTypes": [
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vigoroth_solstice', 'blink')"
+      ]
+    },
+    "sleep": {
+      "animations": [
+        "q.bedrock('vigoroth_solstice', 'sleep')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('dummy', 'cry')"
+      },
+      "poseTypes": [
+        "SLEEP"
+      ]
+    }
+  },
+  "profileScale": 0.64,
+  "profileTranslation": [
+    -0.14,
+    0.73,
+    0
+  ],
+  "rootBone": "vigoroth"
+}
