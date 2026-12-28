@@ -6,14 +6,16 @@
     {
       "id": "slakoth-solstice-1",
       "pokemon": "slakoth solstice",
-      "presets": [
-        "natural"
-      ],
       "type": "pokemon",
+      "presets": [
+        "natural",
+        "treetop",
+        "wild"
+      ],
       "spawnablePositionType": "grounded",
-      "bucket": "ultra-rare",
+      "bucket": "common",
       "level": "3-28",
-      "weight": 30.0,
+      "weight": 18.0,
       "condition": {
         "biomes": [
           "#solstice:winter"

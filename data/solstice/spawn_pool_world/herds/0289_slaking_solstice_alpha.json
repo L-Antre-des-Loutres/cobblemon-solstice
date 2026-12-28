@@ -7,13 +7,14 @@
       "id": "slaking-solstice-alpha-1",
       "type": "pokemon-herd",
       "presets": [
-        "natural"
+        "natural",
+        "wild"
       ],
       "spawnablePositionType": "grounded",
       "bucket": "boss",
       "levelRange": "34-100",
-      "maxHerdSize": 7,
-      "weight": 10.0,
+      "maxHerdSize": 8,
+      "weight": 100.0,
       "herdablePokemon": [
         {
           "pokemon": "slaking solstice held_item=cobblemon:ice_gem alpha=true",

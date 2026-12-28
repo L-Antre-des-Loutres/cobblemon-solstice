@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "vigoroth-solstice-herd-1",
+      "type": "pokemon-herd",
+      "presets": [
+        "natural",
+        "treetop",
+        "wild"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "levelRange": "18-44",
+      "maxHerdSize": 6,
+      "weight": 0.9,
+      "herdablePokemon": [
+        {
+          "pokemon": "vigoroth solstice",
+          "isLeader": false,
+          "isFollower": true,
+          "levelRange": "20-40",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 7,
+          "weight": 18.0
+        }
+      ],
+      "condition": {
+        "biomes": [
+          "#solstice:winter"
+        ],
+        "minSkyLight": 8,
+        "maxSkyLight": 15
+      }
+    }
+  ]
+}

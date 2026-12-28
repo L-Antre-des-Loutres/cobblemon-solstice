@@ -6,14 +6,15 @@
     {
       "id": "slaking-solstice-1",
       "pokemon": "slaking solstice",
-      "presets": [
-        "natural"
-      ],
       "type": "pokemon",
+      "presets": [
+        "natural",
+        "wild"
+      ],
       "spawnablePositionType": "grounded",
-      "bucket": "ultra-rare",
+      "bucket": "common",
       "level": "36-67",
-      "weight": 2.0,
+      "weight": 0.2,
       "condition": {
         "biomes": [
           "#solstice:winter"
